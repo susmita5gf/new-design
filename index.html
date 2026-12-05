@@ -71,22 +71,19 @@
             <div id="gameReady">
                 <div class="level-container" id="levelContainer">
                     <button class="level-card" data-level="easy">
-                        <span class="level-number">1</span>
                         <strong>Easy</strong>
-                        <small>Numbers 1–10</small>
                     </button>
                     <button class="level-card" data-level="medium">
-                        <span class="level-number">2</span>
                         <strong>Medium</strong>
-                        <small>Numbers 1–50</small>
                     </button>
                     <button class="level-card" data-level="hard">
-                        <span class="level-number">3</span>
                         <strong>Hard</strong>
-                        <small>Numbers 1–100</small>
                     </button>
                 </div>
-                <button id="playGameBtn" hidden>Play Game</button>
+                <h2 class="level-heading" id="sublevelHeading" hidden></h2>
+                <div class="level-container sublevel-container" id="sublevelContainer" hidden></div>
+                <button id="playGameBtn" hidden>Play</button>
+                <button class="back-button sublevel-back-button" id="backToDifficultiesBtn" hidden>Back to Levels</button>
             </div>
 
             <div id="gamePlayArea" hidden>
@@ -100,7 +97,6 @@
             </div>
         </div>
         <div class="game-action-buttons" id="gameActionButtons" hidden>
-            <button class="back-button" id="restartGameBtn">Restart</button>
             <button class="back-button exit-button" id="backGamesBtn">Exit</button>
         </div>
     </section>

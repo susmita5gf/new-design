@@ -7,9 +7,16 @@ const navbar = document.querySelector(".navbar");
 const selectedGameTitle = document.getElementById("selectedGameTitle");
 const gameReady = document.getElementById("gameReady");
 const gamePlayArea = document.getElementById("gamePlayArea");
+const levelNames = {
+    easy: "Easy",
+    medium: "Medium",
+    hard: "Hard"
+};
+const difficultyLevels = ["easy", "medium", "hard"];
 
 let selectedMode = "addition";
 let selectedLevel = "";
+let selectedSublevel = 0;
 let questionNumber = 1;
 let score = 0;
 let correctAnswer = 0;
@@ -41,13 +48,66 @@ function selectGame(mode) {
 
     selectedGameTitle.textContent = isAddition ? "Addition" : "Subtraction";
     selectedLevel = "";
+    selectedSublevel = 0;
     document.querySelectorAll(".level-card").forEach(card => card.classList.remove("selected"));
+    document.getElementById("levelContainer").hidden = false;
+    document.getElementById("sublevelContainer").hidden = true;
+    document.getElementById("sublevelHeading").hidden = true;
+    document.getElementById("backToDifficultiesBtn").hidden = true;
     document.getElementById("playGameBtn").hidden = true;
-    document.getElementById("playGameBtn").textContent = "Play Game";
+    document.getElementById("playGameBtn").textContent = "Play";
     gameReady.hidden = false;
     gamePlayArea.hidden = true;
     document.getElementById("gameActionButtons").hidden = true;
     showPage("game");
+}
+
+function showSublevels(level) {
+    const sublevelContainer = document.getElementById("sublevelContainer");
+    const sublevelHeading = document.getElementById("sublevelHeading");
+    sublevelContainer.innerHTML = "";
+    sublevelHeading.textContent = `${levelNames[level]} Levels`;
+    sublevelHeading.hidden = false;
+
+    for (let sublevel = 1; sublevel <= 10; sublevel += 1) {
+        const button = document.createElement("button");
+        button.className = "level-card sublevel-card";
+        button.dataset.sublevel = String(sublevel);
+
+        const number = document.createElement("span");
+        number.className = "level-number";
+        number.textContent = String(sublevel);
+
+        const label = document.createElement("strong");
+        label.textContent = "Level";
+
+        button.append(number, label);
+        button.addEventListener("click", () => selectSublevel(sublevel));
+        sublevelContainer.appendChild(button);
+    }
+
+    document.getElementById("levelContainer").hidden = true;
+    sublevelContainer.hidden = false;
+    document.getElementById("backToDifficultiesBtn").hidden = false;
+    document.getElementById("playGameBtn").hidden = true;
+}
+
+function selectSublevel(sublevel) {
+    selectedSublevel = sublevel;
+    document.querySelectorAll(".sublevel-card").forEach(card => {
+        card.classList.toggle("selected", Number(card.dataset.sublevel) === selectedSublevel);
+    });
+    document.getElementById("playGameBtn").hidden = false;
+    document.getElementById("playGameBtn").textContent = "Play";
+}
+
+function getNextSublevel() {
+    if (selectedSublevel < 10) {
+        return { level: selectedLevel, sublevel: selectedSublevel + 1 };
+    }
+
+    const nextDifficulty = difficultyLevels[difficultyLevels.indexOf(selectedLevel) + 1];
+    return nextDifficulty ? { level: nextDifficulty, sublevel: 1 } : null;
 }
 
 function makeQuestion() {
@@ -120,10 +180,34 @@ function checkAnswer(answer, clickedButton) {
         document.getElementById("answerFeedback").textContent = "";
         document.getElementById("answerFeedback").className = "answer-feedback";
         if (questionNumber >= 10) {
-            document.getElementById("questionText").textContent = `Great job! Score: ${score}`;
-            document.getElementById("answerOptions").innerHTML =
-                '<button class="answer-option restart-button" id="restartBtn">Play Again</button>';
-            document.getElementById("restartBtn").addEventListener("click", startGame);
+            const nextStage = getNextSublevel();
+            const answerOptions = document.getElementById("answerOptions");
+
+            document.getElementById("questionText").textContent =
+                `${nextStage ? `${levelNames[selectedLevel]} Level ${selectedSublevel} complete!` : "All levels complete!"} Score: ${score}`;
+            answerOptions.innerHTML = "";
+
+            const restartButton = document.createElement("button");
+            restartButton.className = "answer-option";
+            restartButton.textContent = "Restart";
+            restartButton.addEventListener("click", startGame);
+            answerOptions.appendChild(restartButton);
+
+            if (nextStage) {
+                const nextButton = document.createElement("button");
+                nextButton.className = "answer-option";
+                nextButton.textContent = "Next";
+                nextButton.addEventListener("click", () => {
+                    selectedLevel = nextStage.level;
+                    document.querySelectorAll("#levelContainer .level-card").forEach(card => {
+                        card.classList.toggle("selected", card.dataset.level === selectedLevel);
+                    });
+                    showSublevels(selectedLevel);
+                    selectSublevel(nextStage.sublevel);
+                    startGame();
+                });
+                answerOptions.appendChild(nextButton);
+            }
         } else {
             questionNumber += 1;
             document.getElementById("questionNumber").textContent = questionNumber;
@@ -160,33 +244,24 @@ document.getElementById("navAbout").addEventListener("click", event => {
 document.getElementById("backHomeBtn").addEventListener("click", () => showPage("home"));
 document.getElementById("backGamesBtn").addEventListener("click", () => showPage("games"));
 document.getElementById("playGameBtn").addEventListener("click", startGame);
-document.getElementById("restartGameBtn").addEventListener("click", () => {
-    if (selectedLevel) {
-        startGame();
-        return;
-    }
-
-    selectedLevel = "";
-    document.querySelectorAll(".level-card").forEach(card => card.classList.remove("selected"));
+document.getElementById("backToDifficultiesBtn").addEventListener("click", () => {
+    selectedSublevel = 0;
+    document.getElementById("levelContainer").hidden = false;
+    document.getElementById("sublevelContainer").hidden = true;
+    document.getElementById("sublevelHeading").hidden = true;
+    document.getElementById("backToDifficultiesBtn").hidden = true;
     document.getElementById("playGameBtn").hidden = true;
-    document.getElementById("playGameBtn").textContent = "Play Game";
-    gameReady.hidden = false;
-    gamePlayArea.hidden = true;
-    document.getElementById("gameActionButtons").hidden = true;
 });
 
-document.querySelectorAll(".level-card").forEach(card => {
+document.querySelectorAll("#levelContainer .level-card").forEach(card => {
     card.addEventListener("click", () => {
         selectedLevel = card.dataset.level;
 
-        document.querySelectorAll(".level-card").forEach(levelCard => {
+        document.querySelectorAll("#levelContainer .level-card").forEach(levelCard => {
             levelCard.classList.remove("selected");
         });
         card.classList.add("selected");
-
-        document.getElementById("playGameBtn").hidden = false;
-        document.getElementById("playGameBtn").textContent =
-            `Play ${card.querySelector("strong").textContent} Level`;
+        showSublevels(selectedLevel);
     });
 });
 

@@ -421,10 +421,6 @@ button:hover {
     color: white;
 }
 
-.restart-button {
-    grid-column: 1 / -1;
-}
-
 .answer-feedback {
     min-height: 28px;
     margin: -12px 0 12px;
@@ -451,6 +447,22 @@ button:hover {
     gap: 16px;
     max-width: 620px;
     margin: 0 auto 28px;
+}
+
+.sublevel-container {
+    grid-template-columns: repeat(5, minmax(90px, 1fr));
+    gap: 12px;
+}
+
+.level-card.sublevel-card {
+    min-height: 110px;
+    padding: 10px 8px;
+}
+
+.sublevel-back-button {
+    display: flex;
+    width: fit-content;
+    margin: 16px auto 20px;
 }
 
 .level-card {
@@ -491,13 +503,13 @@ button:hover {
     background: white;
 }
 
-.level-card small {
-    font-size: 13px;
-}
-
 @media (max-width: 600px) {
     .level-container {
         grid-template-columns: 1fr;
+    }
+
+    .sublevel-container {
+        grid-template-columns: repeat(2, minmax(110px, 1fr));
     }
 
     .level-card {
