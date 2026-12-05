@@ -1,6 +1,7 @@
 
 const gamesPage = document.getElementById("gamesPage");
 const gamePage = document.getElementById("gamePage");
+const aboutSection = document.getElementById("about");
 const selectedGameTitle = document.getElementById("selectedGameTitle");
 const selectedGameDescription = document.getElementById("selectedGameDescription");
 const gameReady = document.getElementById("gameReady");
@@ -13,6 +14,7 @@ let score = 0;
 let correctAnswer = 0;
 
 function showPage(page) {
+    aboutSection.hidden = page !== "home";
     gamesPage.hidden = page !== "games";
     gamePage.hidden = page !== "game";
 
@@ -132,7 +134,6 @@ function startGame() {
     showAnswers();
 }
 
-document.getElementById("playButton").addEventListener("click", () => showPage("games"));
 document.getElementById("navHome").addEventListener("click", event => {
     event.preventDefault();
     showPage("home");
@@ -144,7 +145,6 @@ document.getElementById("navGames").addEventListener("click", event => {
 document.getElementById("navAbout").addEventListener("click", event => {
     event.preventDefault();
     showPage("home");
-    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
 });
 document.getElementById("backHomeBtn").addEventListener("click", () => showPage("home"));
 document.getElementById("backGamesBtn").addEventListener("click", () => showPage("games"));
@@ -169,6 +169,4 @@ document.querySelectorAll(".mode-btn").forEach(button => {
     button.addEventListener("click", () => selectGame(button.dataset.mode));
 });
 
-document.querySelectorAll(".explore-game").forEach(button => {
-    button.addEventListener("click", () => selectGame(button.dataset.game));
-});
+showPage("home");
