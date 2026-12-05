@@ -7,6 +7,9 @@
 }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: Arial, sans-serif;
     background-color: #f4f7ff;
     color: #26324a;
@@ -21,8 +24,9 @@ body {
 
 .header {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    min-height: 72px;
     padding: 20px 8%;
     background-color: white;
 }
@@ -36,8 +40,13 @@ body {
 .navbar a {
     text-decoration: none;
     color: #26324a;
-    margin-left: 25px;
     font-weight: bold;
+}
+
+.navbar {
+    display: flex;
+    gap: 24px;
+    margin-left: 0;
 }
 
 
@@ -136,10 +145,38 @@ button:hover {
     margin-bottom: 20px;
 }
 
+.home {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 8%;
+    text-align: center;
+    background: #dce8ff;
+}
+
+.home h1 {
+    margin-bottom: 15px;
+}
+
+.home p {
+    margin-bottom: 25px;
+}
+
+.rules-list {
+    display: inline-block;
+    margin: 0 auto;
+    text-align: left;
+    line-height: 2;
+}
+
 
 /* Footer */
 
 .footer {
+    width: 100%;
+    margin-top: auto;
     padding: 20px;
     text-align: center;
     background-color: #26324a;
@@ -242,6 +279,21 @@ button:hover {
     background-color: white;
 }
 
+.mode-card.selected {
+    border-color: #315efb;
+    background: #edf3ff;
+    box-shadow: 0 8px 24px rgba(49, 94, 251, 0.18);
+}
+
+.mode-card.selected .game-icon {
+    background: #315efb;
+    color: white;
+}
+
+.mode-card.selected .select-label {
+    color: #315efb;
+}
+
 .back-button {
     display: inline-flex;
     align-items: center;
@@ -259,6 +311,12 @@ button:hover {
 .back-button:hover {
     background: #315efb;
     color: white;
+}
+
+.bottom-back-button {
+    display: flex;
+    width: fit-content;
+    margin: 35px auto 0;
 }
 
 .eyebrow {
@@ -288,17 +346,18 @@ button:hover {
     font-weight: bold;
 }
 
-.select-label {
-    display: inline-block;
-    margin-top: 8px;
-    color: #315efb;
-    font-weight: bold;
-}
 
 .game-page {
     min-height: calc(100vh - 72px);
     padding: 40px 8%;
     background: linear-gradient(135deg, #edf3ff, #f8faff);
+}
+
+.game-action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 35px auto 0;
 }
 
 .game-stage {

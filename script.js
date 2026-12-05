@@ -1,9 +1,9 @@
 
 const gamesPage = document.getElementById("gamesPage");
 const gamePage = document.getElementById("gamePage");
+const homeSection = document.getElementById("home");
 const aboutSection = document.getElementById("about");
 const selectedGameTitle = document.getElementById("selectedGameTitle");
-const selectedGameDescription = document.getElementById("selectedGameDescription");
 const gameReady = document.getElementById("gameReady");
 const gamePlayArea = document.getElementById("gamePlayArea");
 
@@ -13,8 +13,17 @@ let questionNumber = 1;
 let score = 0;
 let correctAnswer = 0;
 
+function updateSelectedMode(mode) {
+    document.querySelectorAll(".mode-btn").forEach(button => {
+        const isSelected = button.dataset.mode === mode;
+        button.classList.toggle("selected", isSelected);
+        button.setAttribute("aria-pressed", isSelected ? "true" : "false");
+    });
+}
+
 function showPage(page) {
-    aboutSection.hidden = page !== "home";
+    homeSection.hidden = page !== "home";
+    aboutSection.hidden = page !== "about";
     gamesPage.hidden = page !== "games";
     gamePage.hidden = page !== "game";
 
@@ -25,18 +34,17 @@ function showPage(page) {
 
 function selectGame(mode) {
     selectedMode = mode;
+    updateSelectedMode(mode);
     const isAddition = mode === "addition";
 
     selectedGameTitle.textContent = isAddition ? "Addition" : "Subtraction";
-    selectedGameDescription.textContent = isAddition
-        ? "Practice adding numbers and improve your math skills."
-        : "Practice subtracting numbers and improve your math skills.";
     selectedLevel = "";
     document.querySelectorAll(".level-card").forEach(card => card.classList.remove("selected"));
     document.getElementById("playGameBtn").hidden = true;
     document.getElementById("playGameBtn").textContent = "Play Game";
     gameReady.hidden = false;
     gamePlayArea.hidden = true;
+    document.getElementById("gameActionButtons").hidden = true;
     showPage("game");
 }
 
@@ -120,7 +128,7 @@ function checkAnswer(answer, clickedButton) {
             makeQuestion();
             showAnswers();
         }
-    }, 700);
+    }, 1200);
 }
 
 function startGame() {
@@ -130,6 +138,7 @@ function startGame() {
     document.getElementById("questionNumber").textContent = "1";
     gameReady.hidden = true;
     gamePlayArea.hidden = false;
+    document.getElementById("gameActionButtons").hidden = false;
     makeQuestion();
     showAnswers();
 }
@@ -144,11 +153,25 @@ document.getElementById("navGames").addEventListener("click", event => {
 });
 document.getElementById("navAbout").addEventListener("click", event => {
     event.preventDefault();
-    showPage("home");
+    showPage("about");
 });
 document.getElementById("backHomeBtn").addEventListener("click", () => showPage("home"));
 document.getElementById("backGamesBtn").addEventListener("click", () => showPage("games"));
 document.getElementById("playGameBtn").addEventListener("click", startGame);
+document.getElementById("restartGameBtn").addEventListener("click", () => {
+    if (selectedLevel) {
+        startGame();
+        return;
+    }
+
+    selectedLevel = "";
+    document.querySelectorAll(".level-card").forEach(card => card.classList.remove("selected"));
+    document.getElementById("playGameBtn").hidden = true;
+    document.getElementById("playGameBtn").textContent = "Play Game";
+    gameReady.hidden = false;
+    gamePlayArea.hidden = true;
+    document.getElementById("gameActionButtons").hidden = true;
+});
 
 document.querySelectorAll(".level-card").forEach(card => {
     card.addEventListener("click", () => {

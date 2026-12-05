@@ -14,11 +14,6 @@
 
     <!-- Header Section -->
     <header class="header">
-
-        <div class="logo">
-            Math Learning
-        </div>
-
         <nav class="navbar">
             <a href="#home" id="navHome">Home</a>
             <a href="#games" id="navGames">Games</a>
@@ -30,51 +25,50 @@
 
     <!-- Home Section -->
     <main>
-        <section class="about" id="about">
-            <span class="eyebrow">ABOUT</span>
+        <section class="home" id="home">
+            <span class="eyebrow">WELCOME</span>
             <h1>Math Learning Game</h1>
-            <p>Practice Addition and Subtraction through fun, interactive math questions.</p>
+            <p>Learn and practice Addition and Subtraction.</p>
+        </section>
+
+        <section class="about" id="about" hidden>
+            <h2>Game Rules</h2>
+            <ul class="rules-list">
+                <li>Choose Addition or Subtraction.</li>
+                <li>Select Easy, Medium, or Hard level.</li>
+                <li>Answer 10 math questions.</li>
+                <li>Each correct answer gives 10 points.</li>
+            </ul>
         </section>
 
     <!-- Page 2: Game List -->
     <section class="details-page" id="gamesPage" hidden>
-
-        <button class="back-button" id="backHomeBtn">← Back to Home</button>
-
         <div class="details-content">
-            <span class="eyebrow">CHOOSE A GAME</span>
             <h1>Math Games</h1>
-            <p class="page-description">Select a game to continue.</p>
 
             <div class="mode-container">
                 <button class="mode-card mode-btn" data-mode="addition">
                     <span class="game-icon">+</span>
                     <h3>Addition</h3>
                     <p>Practice adding numbers.</p>
-                    <span class="select-label">Select Addition</span>
                 </button>
 
                 <button class="mode-card mode-btn" data-mode="subtraction">
                     <span class="game-icon">−</span>
                     <h3>Subtraction</h3>
                     <p>Practice subtracting numbers.</p>
-                    <span class="select-label">Select Subtraction</span>
                 </button>
             </div>
         </div>
+        <button class="back-button bottom-back-button" id="backHomeBtn">Back to Home</button>
     </section>
 
     <!-- Page 3: Selected Game -->
     <section class="game-page" id="gamePage" hidden>
-        <button class="back-button" id="backGamesBtn">← Back to Games</button>
-
         <div class="game-stage">
-            <span class="eyebrow">SELECTED GAME</span>
             <h1 id="selectedGameTitle">Addition</h1>
-            <p id="selectedGameDescription">Practice your addition skills.</p>
 
             <div id="gameReady">
-                <h2 class="level-heading">Select Level</h2>
                 <div class="level-container" id="levelContainer">
                     <button class="level-card" data-level="easy">
                         <span class="level-number">1</span>
@@ -105,15 +99,14 @@
                 <div class="answer-options" id="answerOptions"></div>
             </div>
         </div>
+        <div class="game-action-buttons" id="gameActionButtons" hidden>
+            <button class="back-button" id="restartGameBtn">Restart</button>
+            <button class="back-button exit-button" id="backGamesBtn">Exit</button>
+        </div>
     </section>
 
 
     </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>Math Learning Game | Learn and Practice</p>
-    </footer>
 
     <script src="script.js"></script>
 
