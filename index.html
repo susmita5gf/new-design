@@ -1,29 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Number Guessing Game</title>
+
+    <title>Math Learning Game</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="game-container">
-        <h1>Number Guessing Game</h1>
-        <p>Guess a number between 1 and 100</p>
-        <input
-            type="number"
-            id="guessInput"
-            placeholder="Enter your number"
-            min="1"
-            max="100"
-        >
-        <button id="guessBtn">Check Guess</button>
-        <p id="message">Good luck!</p>
-        <p>Attempts: <span id="attempts">0</span></p>
-        <button id="restartBtn">Play Again</button>
 
-    </div>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+
+        <div class="logo">
+            Math Learning
+        </div>
+
+        <nav class="navbar">
+            <a href="#home" id="navHome">Home</a>
+            <a href="#games" id="navGames">Games</a>
+            <a href="#about" id="navAbout">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Home Section -->
+    <main>
+
+    <!-- Page 2: Game List -->
+    <section class="details-page" id="gamesPage" hidden>
+
+        <button class="back-button" id="backHomeBtn">← Back to Home</button>
+
+        <div class="details-content">
+            <span class="eyebrow">CHOOSE A GAME</span>
+            <h1>Math Games</h1>
+            <p class="page-description">Select a game to continue.</p>
+
+            <div class="mode-container">
+                <button class="mode-card mode-btn" data-mode="addition">
+                    <span class="game-icon">+</span>
+                    <h3>Addition</h3>
+                    <p>Practice adding numbers.</p>
+                    <span class="select-label">Select Addition</span>
+                </button>
+
+                <button class="mode-card mode-btn" data-mode="subtraction">
+                    <span class="game-icon">−</span>
+                    <h3>Subtraction</h3>
+                    <p>Practice subtracting numbers.</p>
+                    <span class="select-label">Select Subtraction</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Selected Game -->
+    <section class="game-page" id="gamePage" hidden>
+        <button class="back-button" id="backGamesBtn">← Back to Games</button>
+
+        <div class="game-stage">
+            <span class="eyebrow">SELECTED GAME</span>
+            <h1 id="selectedGameTitle">Addition</h1>
+            <p id="selectedGameDescription">Practice your addition skills.</p>
+
+            <div id="gameReady">
+                <h2 class="level-heading">Select Level</h2>
+                <div class="level-container" id="levelContainer">
+                    <button class="level-card" data-level="easy">
+                        <span class="level-number">1</span>
+                        <strong>Easy</strong>
+                        <small>Numbers 1–10</small>
+                    </button>
+                    <button class="level-card" data-level="medium">
+                        <span class="level-number">2</span>
+                        <strong>Medium</strong>
+                        <small>Numbers 1–50</small>
+                    </button>
+                    <button class="level-card" data-level="hard">
+                        <span class="level-number">3</span>
+                        <strong>Hard</strong>
+                        <small>Numbers 1–100</small>
+                    </button>
+                </div>
+                <button id="playGameBtn" hidden>Play Game</button>
+            </div>
+
+            <div id="gamePlayArea" hidden>
+                <div class="score-row">
+                    <span>Score: <strong id="gameScore">0</strong></span>
+                    <span>Question <strong id="questionNumber">1</strong>/10</span>
+                </div>
+                <div class="game-preview" id="questionText">0 + 0 = ?</div>
+                <div class="answer-feedback" id="answerFeedback" aria-live="polite"></div>
+                <div class="answer-options" id="answerOptions"></div>
+            </div>
+        </div>
+    </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Math Learning Game | Learn and Practice</p>
+    </footer>
 
     <script src="script.js"></script>
+
 </body>
+
 </html>

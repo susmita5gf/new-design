@@ -1,71 +1,174 @@
 
-// Step 1: Generate a secret number
-let secretNumber = Math.floor(Math.random() * 100) + 1;
+const gamesPage = document.getElementById("gamesPage");
+const gamePage = document.getElementById("gamePage");
+const selectedGameTitle = document.getElementById("selectedGameTitle");
+const selectedGameDescription = document.getElementById("selectedGameDescription");
+const gameReady = document.getElementById("gameReady");
+const gamePlayArea = document.getElementById("gamePlayArea");
 
-// Step 2: Store attempts
-let attempts = 0;
+let selectedMode = "addition";
+let selectedLevel = "";
+let questionNumber = 1;
+let score = 0;
+let correctAnswer = 0;
 
-// Step 3: Get HTML elements
-const guessInput = document.getElementById("guessInput");
-const guessBtn = document.getElementById("guessBtn");
-const message = document.getElementById("message");
-const attemptsDisplay = document.getElementById("attempts");
-const restartBtn = document.getElementById("restartBtn");
+function showPage(page) {
+    gamesPage.hidden = page !== "games";
+    gamePage.hidden = page !== "game";
 
-// Step 4: Check player's guess
-function checkGuess() {
-
-    const guess = Number(guessInput.value);
-
-    if (guessInput.value.trim() === "") {
-        message.textContent = "Please enter a number!";
-        return;
+    if (page !== "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
-        message.textContent = "Enter a whole number from 1 to 100!";
-        return;
-    }
-
-    attempts++;
-
-    attemptsDisplay.textContent = attempts;
-
-    if (guess > secretNumber) {
-        message.textContent = "Too High! Try a smaller number.";
-    }
-    else if (guess < secretNumber) {
-        message.textContent = "Too Low! Try a bigger number.";
-    }
-    else {
-        message.textContent = "Correct! You Won!";
-        guessBtn.disabled = true;
-    }
-
-    guessInput.value = "";
 }
 
-// Step 5: Button click event
-guessBtn.addEventListener("click", checkGuess);
-guessInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter" && !guessBtn.disabled) {
-        checkGuess();
+function selectGame(mode) {
+    selectedMode = mode;
+    const isAddition = mode === "addition";
+
+    selectedGameTitle.textContent = isAddition ? "Addition" : "Subtraction";
+    selectedGameDescription.textContent = isAddition
+        ? "Practice adding numbers and improve your math skills."
+        : "Practice subtracting numbers and improve your math skills.";
+    selectedLevel = "";
+    document.querySelectorAll(".level-card").forEach(card => card.classList.remove("selected"));
+    document.getElementById("playGameBtn").hidden = true;
+    document.getElementById("playGameBtn").textContent = "Play Game";
+    gameReady.hidden = false;
+    gamePlayArea.hidden = true;
+    showPage("game");
+}
+
+function makeQuestion() {
+    const levelMaximum = {
+        easy: 10,
+        medium: 50,
+        hard: 100
+    };
+    const maximum = levelMaximum[selectedLevel] || 10;
+    let first = Math.floor(Math.random() * maximum) + 1;
+    let second = Math.floor(Math.random() * maximum) + 1;
+
+    if (selectedMode === "subtraction" && second > first) {
+        [first, second] = [second, first];
     }
+
+    correctAnswer = selectedMode === "addition"
+        ? first + second
+        : first - second;
+
+    document.getElementById("questionText").textContent =
+        selectedMode === "addition"
+            ? `${first} + ${second} = ?`
+            : `${first} − ${second} = ?`;
+}
+
+function showAnswers() {
+    const options = new Set([correctAnswer]);
+    while (options.size < 4) {
+        options.add(correctAnswer + Math.floor(Math.random() * 11) - 5);
+    }
+
+    const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
+    const answerOptions = document.getElementById("answerOptions");
+    answerOptions.innerHTML = "";
+
+    shuffled.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.className = "answer-option";
+        button.addEventListener("click", () => checkAnswer(answer, button));
+        answerOptions.appendChild(button);
+    });
+}
+
+function checkAnswer(answer, clickedButton) {
+    const buttons = document.querySelectorAll(".answer-option");
+    const feedback = document.getElementById("answerFeedback");
+    buttons.forEach(button => button.disabled = true);
+
+    if (answer === correctAnswer) {
+        score += 10;
+        clickedButton.classList.add("correct");
+        feedback.textContent = "Right!";
+        feedback.className = "answer-feedback correct-feedback";
+    } else {
+        clickedButton.classList.add("wrong");
+        feedback.textContent = `Wrong! Correct answer: ${correctAnswer}`;
+        feedback.className = "answer-feedback wrong-feedback";
+        buttons.forEach(button => {
+            if (Number(button.textContent) === correctAnswer) {
+                button.classList.add("correct");
+            }
+        });
+    }
+
+    document.getElementById("gameScore").textContent = score;
+
+    setTimeout(() => {
+        document.getElementById("answerFeedback").textContent = "";
+        document.getElementById("answerFeedback").className = "answer-feedback";
+        if (questionNumber >= 10) {
+            document.getElementById("questionText").textContent = `Great job! Score: ${score}`;
+            document.getElementById("answerOptions").innerHTML =
+                '<button class="answer-option restart-button" id="restartBtn">Play Again</button>';
+            document.getElementById("restartBtn").addEventListener("click", startGame);
+        } else {
+            questionNumber += 1;
+            document.getElementById("questionNumber").textContent = questionNumber;
+            makeQuestion();
+            showAnswers();
+        }
+    }, 700);
+}
+
+function startGame() {
+    questionNumber = 1;
+    score = 0;
+    document.getElementById("gameScore").textContent = "0";
+    document.getElementById("questionNumber").textContent = "1";
+    gameReady.hidden = true;
+    gamePlayArea.hidden = false;
+    makeQuestion();
+    showAnswers();
+}
+
+document.getElementById("playButton").addEventListener("click", () => showPage("games"));
+document.getElementById("navHome").addEventListener("click", event => {
+    event.preventDefault();
+    showPage("home");
+});
+document.getElementById("navGames").addEventListener("click", event => {
+    event.preventDefault();
+    showPage("games");
+});
+document.getElementById("navAbout").addEventListener("click", event => {
+    event.preventDefault();
+    showPage("home");
+    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+});
+document.getElementById("backHomeBtn").addEventListener("click", () => showPage("home"));
+document.getElementById("backGamesBtn").addEventListener("click", () => showPage("games"));
+document.getElementById("playGameBtn").addEventListener("click", startGame);
+
+document.querySelectorAll(".level-card").forEach(card => {
+    card.addEventListener("click", () => {
+        selectedLevel = card.dataset.level;
+
+        document.querySelectorAll(".level-card").forEach(levelCard => {
+            levelCard.classList.remove("selected");
+        });
+        card.classList.add("selected");
+
+        document.getElementById("playGameBtn").hidden = false;
+        document.getElementById("playGameBtn").textContent =
+            `Play ${card.querySelector("strong").textContent} Level`;
+    });
 });
 
-// Step 6: Restart game
-restartBtn.addEventListener("click", function() {
+document.querySelectorAll(".mode-btn").forEach(button => {
+    button.addEventListener("click", () => selectGame(button.dataset.mode));
+});
 
-    secretNumber = Math.floor(Math.random() * 100) + 1;
-
-    attempts = 0;
-
-    attemptsDisplay.textContent = attempts;
-
-    message.textContent = "Good luck!";
-
-    guessInput.value = "";
-
-    guessBtn.disabled = false;
-
+document.querySelectorAll(".explore-game").forEach(button => {
+    button.addEventListener("click", () => selectGame(button.dataset.game));
 });
