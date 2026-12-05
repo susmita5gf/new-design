@@ -3,6 +3,7 @@ const gamesPage = document.getElementById("gamesPage");
 const gamePage = document.getElementById("gamePage");
 const homeSection = document.getElementById("home");
 const aboutSection = document.getElementById("about");
+const navbar = document.querySelector(".navbar");
 const selectedGameTitle = document.getElementById("selectedGameTitle");
 const gameReady = document.getElementById("gameReady");
 const gamePlayArea = document.getElementById("gamePlayArea");
@@ -26,6 +27,7 @@ function showPage(page) {
     aboutSection.hidden = page !== "about";
     gamesPage.hidden = page !== "games";
     gamePage.hidden = page !== "game";
+    navbar.hidden = page === "game";
 
     if (page !== "home") {
         window.scrollTo({ top: 0, behavior: "smooth" });
