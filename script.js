@@ -50,17 +50,6 @@ function showPage(page) {
     gamePage.hidden = page !== "game";
     navbar.hidden = page === "game";
 
-    document.querySelectorAll(".navbar a").forEach(link => {
-        const isActive = link.id === `nav${page.charAt(0).toUpperCase()}${page.slice(1)}`
-            || (page === "games" && link.id === "navGames");
-        link.classList.toggle("active", isActive);
-        if (isActive) {
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-    });
-
     if (page !== "home") {
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
