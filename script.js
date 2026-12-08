@@ -20,6 +20,15 @@ let selectedSublevel = 0;
 let questionNumber = 1;
 let score = 0;
 let correctAnswer = 0;
+let activeAnswerTimeout = null;
+let gameSession = 0;
+
+function clearAnswerTimeout() {
+    if (activeAnswerTimeout !== null) {
+        window.clearTimeout(activeAnswerTimeout);
+        activeAnswerTimeout = null;
+    }
+}
 
 function updateSelectedMode(mode) {
     document.querySelectorAll(".mode-btn").forEach(button => {
@@ -30,6 +39,11 @@ function updateSelectedMode(mode) {
 }
 
 function showPage(page) {
+    if (page !== "game") {
+        clearAnswerTimeout();
+        gameSession += 1;
+    }
+
     homeSection.hidden = page !== "home";
     aboutSection.hidden = page !== "about";
     gamesPage.hidden = page !== "games";
@@ -136,8 +150,12 @@ function makeQuestion() {
 
 function showAnswers() {
     const options = new Set([correctAnswer]);
+
     while (options.size < 4) {
-        options.add(correctAnswer + Math.floor(Math.random() * 11) - 5);
+        const offset = Math.floor(Math.random() * 11) - 5;
+        if (offset !== 0) {
+            options.add(correctAnswer + offset);
+        }
     }
 
     const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
@@ -154,6 +172,7 @@ function showAnswers() {
 }
 
 function checkAnswer(answer, clickedButton) {
+    const answerSession = gameSession;
     const buttons = document.querySelectorAll(".answer-option");
     const feedback = document.getElementById("answerFeedback");
     buttons.forEach(button => button.disabled = true);
@@ -176,7 +195,12 @@ function checkAnswer(answer, clickedButton) {
 
     document.getElementById("gameScore").textContent = score;
 
-    setTimeout(() => {
+    clearAnswerTimeout();
+    activeAnswerTimeout = window.setTimeout(() => {
+        if (answerSession !== gameSession) {
+            return;
+        }
+
         document.getElementById("answerFeedback").textContent = "";
         document.getElementById("answerFeedback").className = "answer-feedback";
         if (questionNumber >= 10) {
@@ -218,6 +242,8 @@ function checkAnswer(answer, clickedButton) {
 }
 
 function startGame() {
+    clearAnswerTimeout();
+    gameSession += 1;
     questionNumber = 1;
     score = 0;
     document.getElementById("gameScore").textContent = "0";

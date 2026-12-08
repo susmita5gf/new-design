@@ -94,6 +94,17 @@ button:hover {
     background-color: #1d43ce;
 }
 
+button:focus-visible,
+.navbar a:focus-visible {
+    outline: 3px solid #f0a500;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
 
 /* Game Cards */
 
