@@ -12,7 +12,7 @@ body {
     flex-direction: column;
     font-family: Arial, sans-serif;
     background-color: #f4f7ff;
-    color: #26324a;
+    color: #00000000;
 }
 
 [hidden] {
@@ -254,7 +254,7 @@ button:disabled {
     height: 18px;
     border: 4px solid #26324a;
     border-radius: 50%;
-    background: #f0a500;
+    background: #ffcc4d;
 }
 
 .mascot-ear {
@@ -263,7 +263,7 @@ button:disabled {
     width: 26px;
     height: 34px;
     border: 5px solid #26324a;
-    background: #315efb;
+    background: #ff7eb3;
 }
 
 .mascot-ear-left {
@@ -282,7 +282,7 @@ button:disabled {
     width: 12px;
     height: 16px;
     border-radius: 50%;
-    background: #26324a;
+    background: #26a69a;
 }
 
 .mascot-eye::after {
@@ -293,7 +293,7 @@ button:disabled {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: white;
+    background: #fff4a3;
 }
 
 .mascot-eye-left {
@@ -312,7 +312,7 @@ button:disabled {
     height: 20px;
     border: 4px solid #26324a;
     border-radius: 6px;
-    background: #26324a;
+    background: #8e56d9;
 }
 
 .mascot-smile::after {
@@ -322,8 +322,8 @@ button:disabled {
     left: 5px;
     width: 24px;
     height: 4px;
-    border-right: 5px solid #61d4ff;
-    border-left: 5px solid #61d4ff;
+    border-right: 5px solid #ffcc4d;
+    border-left: 5px solid #ffcc4d;
 }
 
 .mascot-cheek {
@@ -351,7 +351,7 @@ button:disabled {
     height: 82px;
     border: 5px solid #26324a;
     border-radius: 42% 42% 20% 20%;
-    background: #315efb;
+    background: linear-gradient(145deg, #62c370 0%, #26a69a 100%);
 }
 
 .mascot-book {
