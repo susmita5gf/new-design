@@ -14,12 +14,21 @@
 
     <!-- Header Section -->
     <header class="header">
+        <a class="brand" href="#home" id="brandHome" aria-label="Math Arcade home">
+            <span class="brand-mark" aria-hidden="true">
+                <span class="brand-mark-letter">M</span>
+            </span>
+            <span class="brand-name">MATH<br>ARCADE</span>
+        </a>
         <nav class="navbar" aria-label="Primary navigation">
-            <a href="#home" id="navHome">Home</a>
-            <a href="#games" id="navGames">Games</a>
-            <a href="#about" id="navAbout">About</a>
+            <a href="#home" id="navHome"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+            <a href="#games" id="navGames"><span class="nav-icon" aria-hidden="true">▦</span><span>Games</span><span class="nav-badge" aria-hidden="true">ARCADE</span></a>
+            <a href="#about" id="navAbout"><span class="nav-icon" aria-hidden="true">?</span><span>About</span></a>
         </nav>
-
+        <button class="login-button" id="loginButton" type="button">
+            <span class="login-button-icon" aria-hidden="true">↗</span>
+            <span id="loginButtonLabel">Log in</span>
+        </button>
     </header>
 
 
@@ -27,55 +36,181 @@
     <main>
         <section class="home" id="home">
             <div class="home-copy">
-                <span class="eyebrow">WELCOME</span>
-                <h1>Math Learning Game</h1>
-                <p>Learn and practice Addition and Subtraction.</p>
-            </div>
-            <div class="home-mascot" aria-label="A happy cartoon math mascot" role="img">
-                <span class="mascot-antenna" aria-hidden="true"></span>
-                <div class="mascot-head">
-                    <span class="mascot-ear mascot-ear-left"></span>
-                    <span class="mascot-ear mascot-ear-right"></span>
-                    <span class="mascot-eye mascot-eye-left"></span>
-                    <span class="mascot-eye mascot-eye-right"></span>
-                    <span class="mascot-smile"></span>
-                    <span class="mascot-cheek mascot-cheek-left"></span>
-                    <span class="mascot-cheek mascot-cheek-right"></span>
-                </div>
-                <div class="mascot-body">
-                    <span class="mascot-book mascot-book-left"></span>
-                    <span class="mascot-book mascot-book-right"></span>
-                </div>
+                <span class="eyebrow"><span class="status-dot"></span> YOUR DAILY BRAIN BOOST</span>
+                <h1>Math can be<br><span class="accent-text">an adventure.</span></h1>
+                <p>Pick a challenge, sharpen your skills, and collect points one answer at a time.</p>
+                <button class="home-play-button" id="homePlayBtn">Explore games <span aria-hidden="true">→</span></button>
             </div>
         </section>
 
         <section class="about" id="about" hidden>
             <h2>Game Rules</h2>
-            <ul class="rules-list">
-                <li>Choose Addition or Subtraction.</li>
-                <li>Select Easy, Medium, or Hard level.</li>
-                <li>Answer 10 math questions.</li>
-                <li>Each correct answer gives 10 points.</li>
-            </ul>
+            <p class="rules-intro">Every game has 10 levels. Complete 10 tasks in a level; get at least 7 correct to unlock the next one.</p>
+            <div class="rules-grid">
+                <article><h3>Addition</h3><p>Choose the correct sum. Number ranges grow as levels rise.</p></article>
+                <article><h3>Subtraction</h3><p>Choose the correct difference. Numbers grow as levels rise.</p></article>
+                <article><h3>Ludo Tactics</h3><p>Use the dice result to move a pawn exactly onto the target square.</p></article>
+                <article><h3>Chess Tactics</h3><p>Move the displayed chess piece to capture the target in one legal move.</p></article>
+                <article><h3>Memory Match</h3><p>Study the cards, then reveal a matching pair. Higher levels add pairs.</p></article>
+                <article><h3>Carrom</h3><p>Read the striker, coin, and pocket positions; choose the matching bank shot.</p></article>
+                <article><h3>Runner</h3><p>Choose a clear lane to avoid each approaching obstacle.</p></article>
+                <article><h3>IQ Patterns</h3><p>Find the rule in a number sequence and choose the missing number.</p></article>
+                <article><h3>Car Track</h3><p>Plan a safe route through the turns to reach the finish.</p></article>
+                <article><h3>Brain Sequence</h3><p>Memorize the colors shown, then repeat them in the same order.</p></article>
+            </div>
+            <section class="reward-rules" aria-labelledby="rewardRulesTitle">
+                <h3 id="rewardRulesTitle">Points and rewards</h3>
+                <ul class="rules-list">
+                    <li>Each correct task earns 10 points.</li>
+                    <li>Get 7 of 10 correct to pass and unlock the next level. Otherwise, retry.</li>
+                    <li>Get 9 or 10 correct to earn that level's Gold badge.</li>
+                    <li>Your best score, points, and badges sync to your signed-in account.</li>
+                    <li>Guest play is available, but guest progress is temporary and does not sync.</li>
+                </ul>
+            </section>
         </section>
 
     <!-- Page 2: Game List -->
     <section class="details-page" id="gamesPage" hidden>
         <div class="details-content">
-            <h1>Math Games</h1>
+            <h1>Explore Games</h1>
 
             <div class="mode-container">
-                <button class="mode-card mode-btn" data-mode="addition">
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="addition">
                     <span class="game-icon">+</span>
+                    <span class="game-tag">NUMBER BUILDER</span>
                     <h3>Addition</h3>
                     <p>Practice adding numbers.</p>
-                </button>
+                    <span class="card-action">Choose game <span aria-hidden="true">↗</span></span>
+                </a>
 
-                <button class="mode-card mode-btn" data-mode="subtraction">
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="subtraction">
                     <span class="game-icon">−</span>
+                    <span class="game-tag">QUICK THINKER</span>
                     <h3>Subtraction</h3>
                     <p>Practice subtracting numbers.</p>
-                </button>
+                    <span class="card-action">Choose game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="ludo" data-game="ludo">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <rect x="8" y="8" width="48" height="48" rx="13" fill="#fff0dc"/>
+                            <circle cx="21" cy="21" r="4" fill="#ef6a62"/>
+                            <circle cx="43" cy="21" r="4" fill="#5b83f5"/>
+                            <circle cx="32" cy="32" r="4" fill="#60bb86"/>
+                            <circle cx="21" cy="43" r="4" fill="#e9b64e"/>
+                            <circle cx="43" cy="43" r="4" fill="#ef6a62"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">BOARD RACE</span>
+                    <h3>Ludo</h3>
+                    <p>Use the dice to move the right pawn to the star.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="chess" data-game="chess">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <path d="M13 54h39v-5H17c1-8 7-11 17-13l9-4-4-8 3-10-10 4-8-7-11 10 5 11c-4 5-6 10-5 17z" fill="#e3d8ff"/>
+                            <circle cx="37" cy="23" r="2" fill="#211e3d"/>
+                            <path d="M18 57h35" stroke="#ad8bff" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">STRATEGY</span>
+                    <h3>Chess</h3>
+                    <p>Plan your moves and outsmart the other side.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="memory" data-game="memory">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <rect x="10" y="13" width="34" height="42" rx="6" fill="#1b8c83" transform="rotate(-9 10 13)"/>
+                            <rect x="23" y="9" width="34" height="42" rx="6" fill="#e8fff9"/>
+                            <path d="M40 19l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#43bea9"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">CARD MATCH</span>
+                    <h3>Memory Match</h3>
+                    <p>Flip cards, remember what you saw, and find each pair.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="carrom" data-game="carrom">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <circle cx="32" cy="32" r="25" fill="#f4d891"/>
+                            <circle cx="32" cy="32" r="19" fill="#79582e"/>
+                            <circle cx="32" cy="32" r="14" fill="#f8e9c2"/>
+                            <circle cx="32" cy="32" r="5" fill="#c94e55"/>
+                            <circle cx="17" cy="20" r="3" fill="#26324a"/>
+                            <circle cx="46" cy="42" r="3" fill="#26324a"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">TABLE SKILLS</span>
+                    <h3>Carrom</h3>
+                    <p>Line up your striker and pocket the right coins.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="runner" data-game="runner">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <circle cx="39" cy="13" r="7" fill="#9beaff"/>
+                            <path d="M34 24l-9 10 10 6 5-11 9 5 4-5-13-9z" fill="#9beaff"/>
+                            <path d="M27 33L16 28l-5 5 14 8 7-6zM38 40l-8 12 5 4 12-15zM25 39l-13 12 5 4 16-10z" fill="#61d4ff"/>
+                            <path d="M5 58h54" stroke="#b7f36b" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">ARCADE RUN</span>
+                    <h3>Runner</h3>
+                    <p>Dodge obstacles, keep moving, and beat your best run.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="iq" data-game="iq">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <path d="M20 6h24l14 20-14 32H20L6 26z" fill="#b7f36b"/>
+                            <path d="M22 22c1-6 18-7 19 1 1 5-7 7-8 12" fill="none" stroke="#23412a" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="33" cy="44" r="3" fill="#23412a"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">LOGIC PUZZLES</span>
+                    <h3>IQ Game</h3>
+                    <p>Solve quick puzzles that put your logic to the test.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="car" data-game="car">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <path d="M14 37l5-13c1-3 4-5 7-5h14c3 0 6 2 8 5l5 13 4 4v11h-7a7 7 0 0 1-14 0h-7a7 7 0 0 1-14 0h-4V41z" fill="#ff9e8e"/>
+                            <path d="M22 26h17c2 0 3 1 4 3l3 8H18l3-9c0-1 1-2 1-2z" fill="#ffd7cc"/>
+                            <circle cx="24" cy="51" r="5" fill="#25233b"/>
+                            <circle cx="47" cy="51" r="5" fill="#25233b"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">DRIVE & DODGE</span>
+                    <h3>Car Game</h3>
+                    <p>Steer through the track and avoid every obstacle.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="brain" data-game="brain">
+                    <span class="game-icon" aria-hidden="true">
+                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                            <path d="M31 10c-7-8-18-2-17 7-8 1-11 12-5 17-5 8 1 17 9 17 3 8 12 9 16 3V15c0-2-1-4-3-5z" fill="#f0abff"/>
+                            <path d="M33 10c7-8 18-2 17 7 8 1 11 12 5 17 5 8-1 17-9 17-3 8-12 9-16 3V15c0-2 1-4 3-5z" fill="#d888f2"/>
+                            <path d="M18 22c6 0 7 5 4 9m-4 10c6-1 9-5 8-10m20-9c-6 0-7 5-4 9m4 10c-6-1-9-5-8-10" fill="none" stroke="#63386e" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="game-tag">BRAIN TRAINING</span>
+                    <h3>Brain Game</h3>
+                    <p>Try short challenges for memory, focus, and thinking.</p>
+                    <span class="card-action">Play game <span aria-hidden="true">↗</span></span>
+                </a>
             </div>
         </div>
         <button class="back-button bottom-back-button" id="backHomeBtn">Back to Home</button>
@@ -85,43 +220,59 @@
     <section class="game-page" id="gamePage" hidden>
         <div class="game-stage">
             <h1 id="selectedGameTitle">Addition</h1>
+            <p class="game-description" id="selectedGameDescription"></p>
 
             <div id="gameReady">
-                <div class="level-container" id="levelContainer">
-                    <button class="level-card" data-level="easy">
-                        <strong>Easy</strong>
-                    </button>
-                    <button class="level-card" data-level="medium">
-                        <strong>Medium</strong>
-                    </button>
-                    <button class="level-card" data-level="hard">
-                        <strong>Hard</strong>
-                    </button>
-                </div>
-                <h2 class="level-heading" id="sublevelHeading" hidden></h2>
-                <div class="level-container sublevel-container" id="sublevelContainer" hidden></div>
-                <button id="playGameBtn" hidden>Play</button>
-                <button class="back-button sublevel-back-button" id="backToDifficultiesBtn" hidden>Back to Levels</button>
+                <p class="progress-summary" id="gameProgressSummary" aria-live="polite"></p>
+                <p class="progress-status" id="progressStatus" aria-live="polite"></p>
+                <div class="level-container" id="levelContainer" aria-label="Select a level"></div>
+                <button class="back-button" id="backFromLevelsBtn" type="button">Back to games</button>
             </div>
 
             <div id="gamePlayArea" hidden>
                 <div class="score-row" aria-live="polite">
-                    <span>Score: <strong id="gameScore">0</strong></span>
-                    <span>Question <strong id="questionNumber">1</strong>/10</span>
+                    <span>Correct: <strong id="correctCount">0</strong>/10</span>
+                    <span>Task <strong id="questionNumber">1</strong>/10</span>
+                    <span>Level points: <strong id="levelPoints">0</strong></span>
                 </div>
-                <div class="game-preview" id="questionText">0 + 0 = ?</div>
+                <div class="game-preview" id="questionText"></div>
                 <div class="answer-feedback" id="answerFeedback" aria-live="polite"></div>
                 <div class="answer-options" id="answerOptions"></div>
             </div>
         </div>
         <div class="game-action-buttons" id="gameActionButtons" hidden>
-            <button class="back-button exit-button" id="backGamesBtn">Exit</button>
+            <button class="back-button exit-button" id="backGamesBtn" type="button">Exit to games</button>
         </div>
     </section>
 
 
     </main>
 
+    <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle">
+        <form class="login-form" id="loginForm">
+            <button class="login-close" id="closeLoginBtn" type="button" aria-label="Close login dialog">×</button>
+            <span class="login-kicker" id="loginKicker">YOUR ACCOUNT</span>
+            <h2 id="loginTitle">Log in to Math Arcade</h2>
+            <p class="login-description" id="loginHelp">Use your email and password to log in.</p>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" minlength="6" autocomplete="current-password" required>
+            <p class="login-note">Firebase handles your password; this app does not store it.</p>
+            <p class="login-error" id="loginError" aria-live="polite"></p>
+            <div class="login-actions">
+                <button class="login-logout" id="logoutButton" type="button" hidden>Log out</button>
+                <button class="login-submit" id="loginSubmitButton" type="submit">Log in</button>
+            </div>
+            <button class="login-mode-toggle" id="authModeToggle" type="button">Need an account? Sign up</button>
+        </form>
+    </dialog>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="arcade-games.js"></script>
     <script src="script.js"></script>
 
 </body>

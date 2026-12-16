@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+    match /databases/{database}/documents {
+        function ownsProgress(userId) {
+            return request.auth != null && request.auth.uid == userId;
+        }
+
+        function validScore(scores, level) {
+            return !(level in scores)
+                || (scores[level] is int && scores[level] >= 0 && scores[level] <= 10);
+        }
+
+        function validProgress(userId, gameId) {
+            let data = request.resource.data;
+            let scores = data.bestScores;
+            return ownsProgress(userId)
+                && gameId in ['addition', 'subtraction', 'ludo', 'chess', 'memory', 'carrom', 'runner', 'iq', 'car', 'brain']
+                && data.keys().hasOnly(['bestScores', 'updatedAt'])
+                && data.keys().hasAll(['bestScores', 'updatedAt'])
+                && data.updatedAt is timestamp
+                && scores is map
+                && scores.keys().hasOnly(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'])
+                && validScore(scores, '1')
+                && validScore(scores, '2')
+                && validScore(scores, '3')
+                && validScore(scores, '4')
+                && validScore(scores, '5')
+                && validScore(scores, '6')
+                && validScore(scores, '7')
+                && validScore(scores, '8')
+                && validScore(scores, '9')
+                && validScore(scores, '10');
+        }
+
+        match /users/{userId}/gameProgress/{gameId} {
+            allow read: if ownsProgress(userId);
+            allow create, update: if validProgress(userId, gameId);
+            allow delete: if false;
+        }
+    }
+}
