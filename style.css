@@ -410,7 +410,7 @@ button:disabled {
     }
 
     .details-content h1::after {
-        content: "Pick your next challenge";
+        content: none;
         display: block;
         margin-top: 10px;
         color: var(--text-muted);
@@ -1038,6 +1038,499 @@ button:disabled {
     }
 }
 
+:root {
+    --header-bg: #101522;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --surface-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+}
+
+.header {
+    background: var(--header-bg);
+    border-color: var(--border-subtle);
+}
+
+.home::before,
+.home::after {
+    content: none;
+}
+
+.home-play-button {
+    background: #64b8d7;
+    color: #0e2230;
+}
+
+.home-play-button:hover {
+    background: #7bc8e3;
+}
+
+.header-controls {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.header-controls label {
+    display: grid;
+    gap: 5px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.header-controls select,
+.online-room-form select,
+.online-room-form input,
+.chat-form input {
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    background: var(--panel-bg);
+    color: var(--text-main);
+    font: inherit;
+}
+
+.header-controls select:focus-visible,
+.online-room-form select:focus-visible,
+.online-room-form input:focus-visible,
+.chat-form input:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+main .details-content h1::after {
+    content: none;
+}
+
+main .games-subtitle {
+    margin-top: 9px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+main .game-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+main .game-filter {
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    background: var(--panel-bg);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+main .game-filter:hover,
+main .game-filter.is-active {
+    border-color: var(--accent-blue);
+    background: var(--panel-raised);
+    color: var(--text-main);
+}
+
+main .mode-container {
+    margin-top: 20px;
+}
+
+main .game-launch-card {
+    text-decoration: none;
+    box-shadow: var(--surface-shadow);
+}
+
+main .game-launch-card .card-action,
+main .game-launch-card .card-action * {
+    text-decoration: none;
+}
+
+main .mode-card::after {
+    opacity: 0.55;
+    font-size: 150px;
+}
+
+main .about {
+    min-height: 0;
+    padding: 38px clamp(20px, 5vw, 64px) 48px;
+}
+
+main .about h2 {
+    margin-bottom: 10px;
+    font-size: clamp(28px, 3vw, 36px);
+}
+
+main .rules-intro {
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+main .rules-grid {
+    gap: 10px;
+}
+
+main .rules-grid article,
+main .reward-rules {
+    padding: 15px 16px;
+    border-color: var(--border-subtle);
+    border-radius: 12px;
+}
+
+main .rules-grid h3,
+main .reward-rules h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+main .rules-grid ul,
+main .rules-list {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding-left: 19px;
+    text-align: left;
+}
+
+main .rules-grid li,
+main .reward-rules li {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+main .reward-rules {
+    margin-top: 12px;
+}
+
+main .play-mode-switch {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+
+main .play-mode-button {
+    min-width: 150px;
+    border: 1px solid var(--border-subtle);
+    background: var(--panel-bg);
+    color: var(--text-muted);
+}
+
+main .play-mode-button.is-active {
+    border-color: var(--accent-blue);
+    background: var(--panel-raised);
+    color: var(--text-main);
+}
+
+main .mode-description,
+main .online-auth-hint,
+main .online-room-status {
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+main .online-match-result {
+    min-height: 1.5em;
+    color: var(--accent-lime);
+    font-weight: 700;
+}
+
+.game-launch-card[hidden] {
+    display: none;
+}
+
+main .online-room-form {
+    display: grid;
+    max-width: 520px;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 10px;
+    margin: 18px auto;
+    text-align: left;
+}
+
+main .online-room-form > label {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+main .online-room-form > select {
+    grid-column: 1 / -1;
+}
+
+main .online-room-form > #createRoomButton {
+    grid-column: 1 / -1;
+}
+
+main .room-join-row {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 8px;
+}
+
+main .room-join-row input {
+    flex: 1;
+    text-transform: uppercase;
+}
+
+main .waiting-room {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px auto;
+    padding: 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--panel-bg);
+}
+
+main .waiting-room p {
+    width: 100%;
+    margin: 0;
+    color: var(--text-muted);
+}
+
+main .waiting-room strong {
+    color: var(--accent-lime);
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+main .online-chat {
+    width: min(100%, 680px);
+    margin: 20px auto 0;
+    padding: 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    background: var(--panel-bg);
+    text-align: left;
+}
+
+main .chat-heading-row,
+main .chat-heading-row > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+main .chat-heading-row h2 {
+    color: var(--text-main);
+    font-size: 17px;
+}
+
+main .chat-utility-button {
+    padding: 6px 9px;
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+main .chat-messages {
+    display: flex;
+    min-height: 100px;
+    max-height: 220px;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    margin: 12px 0;
+    padding: 10px;
+    border-radius: 9px;
+    background: var(--page-bg);
+}
+
+main .chat-message {
+    max-width: 90%;
+    align-self: flex-start;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: var(--panel-raised);
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+
+main .chat-message.own-message {
+    align-self: flex-end;
+    background: rgba(97, 212, 255, 0.15);
+}
+
+main .chat-message-name {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+main .chat-reactions {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+main .chat-reactions button {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 4px;
+    border: 1px solid var(--border-subtle);
+    background: var(--panel-raised);
+    font-size: 19px;
+}
+
+main .chat-form {
+    display: flex;
+    gap: 8px;
+}
+
+main .chat-form input {
+    flex: 1;
+}
+
+main .chat-form button {
+    min-height: 40px;
+    padding: 8px 14px;
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+    --page-bg: #f3f5f8;
+    --panel-bg: #ffffff;
+    --panel-raised: #e8edf3;
+    --text-main: #192333;
+    --text-muted: #566477;
+    --accent-blue: #167da5;
+    --accent-lime: #42752e;
+    --accent-violet: #7154a8;
+    --header-bg: #ffffff;
+    --border-subtle: rgba(24, 35, 51, 0.14);
+    --surface-shadow: 0 12px 28px rgba(24, 35, 51, 0.08);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-theme="auto"] {
+        color-scheme: light;
+        --page-bg: #f3f5f8;
+        --panel-bg: #ffffff;
+        --panel-raised: #e8edf3;
+        --text-main: #192333;
+        --text-muted: #566477;
+        --accent-blue: #167da5;
+        --accent-lime: #42752e;
+        --accent-violet: #7154a8;
+        --header-bg: #ffffff;
+        --border-subtle: rgba(24, 35, 51, 0.14);
+        --surface-shadow: 0 12px 28px rgba(24, 35, 51, 0.08);
+    }
+}
+
+html[data-theme="light"] body,
+html[data-theme="auto"] body {
+    color: var(--text-main);
+}
+
+html[data-theme="light"] .header,
+html[data-theme="auto"] .header {
+    color: var(--text-main);
+}
+
+html[data-theme="light"] .navbar a,
+html[data-theme="auto"] .navbar a {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .navbar a.active,
+html[data-theme="auto"] .navbar a.active {
+    color: #386122;
+}
+
+html[data-theme="light"] .navbar a:hover,
+html[data-theme="auto"] .navbar a:hover {
+    background: var(--panel-raised);
+    color: var(--text-main);
+}
+
+html[data-theme="light"] main .game-launch-card,
+html[data-theme="auto"] main .game-launch-card {
+    border-color: var(--border-subtle);
+    background: var(--panel-bg);
+    color: var(--text-main);
+}
+
+html[data-theme="light"] main .mode-card h3,
+html[data-theme="auto"] main .mode-card h3,
+html[data-theme="light"] main .mode-card p,
+html[data-theme="auto"] main .mode-card p {
+    color: var(--text-main);
+}
+
+html[data-theme="light"] main .game-tag,
+html[data-theme="auto"] main .game-tag {
+    color: #236680;
+}
+
+html[data-theme="light"] main .game-launch-card .card-action,
+html[data-theme="auto"] main .game-launch-card .card-action {
+    color: #58427f;
+}
+
+html[data-theme="light"] .login-form,
+html[data-theme="auto"] .login-form {
+    background: var(--panel-bg);
+    color: var(--text-main);
+}
+
+html[data-theme="light"] .login-form label,
+html[data-theme="auto"] .login-form label {
+    color: var(--text-main);
+}
+
+@media (max-width: 760px) {
+    .header {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+    }
+
+    .header .navbar {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+    }
+
+    .header-controls {
+        display: flex;
+        grid-column: 1 / -1;
+        grid-row: 3;
+        gap: 8px;
+        margin-top: 0;
+    }
+
+    .header-controls label {
+        flex: 1;
+    }
+
+    .header-controls select {
+        width: 100%;
+    }
+
+    main .online-room-form {
+        grid-template-columns: 1fr;
+    }
+
+    main .room-join-row {
+        flex-direction: column;
+    }
+}
+
 @media (max-width: 600px) {
 
     .details-content h1 {
@@ -1074,7 +1567,7 @@ main .about h2 {
 }
 
 main .details-content h1::after {
-    content: "Pick your next challenge";
+    content: none;
     display: block;
     margin-top: 10px;
     color: var(--text-muted);
@@ -2058,5 +2551,361 @@ main .game-page .answer-options.game-task {
 
     main .game-page .score-row {
         justify-content: center;
+    }
+}
+
+.login-button {
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+}
+
+.login-button:hover {
+    background: var(--panel-raised);
+    color: var(--text-main);
+}
+
+.login-button-icon {
+    flex: 0 0 22px;
+}
+
+.login-user-icon {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+main .play-mode-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+main .online-unavailable-hint {
+    max-width: 540px;
+    margin: -2px auto 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+main .level-card.is-passed {
+    border-color: rgba(111, 190, 130, 0.5);
+}
+
+main .level-card.is-failed {
+    border-color: rgba(236, 130, 117, 0.42);
+}
+
+main .progress-tracker-status,
+main .progress-tracker-summary {
+    margin: 12px 0;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+main .progress-tracker-summary {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+main .progress-tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+main .progress-game-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    background: var(--panel-bg);
+}
+
+main .progress-game-card > summary {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    cursor: pointer;
+    list-style: none;
+}
+
+main .progress-game-card > summary::-webkit-details-marker {
+    display: none;
+}
+
+main .progress-game-card > summary::after {
+    content: "＋";
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    color: var(--accent-blue);
+    font-size: 18px;
+}
+
+main .progress-game-card[open] > summary::after {
+    content: "−";
+}
+
+main .progress-game-card > summary h2 {
+    grid-column: 1;
+    grid-row: 1;
+    padding-right: 22px;
+    color: var(--text-main);
+    font-size: 17px;
+}
+
+main .progress-game-card > summary p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+main .progress-game-card progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--accent-lime);
+}
+
+main .progress-level-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 0 12px 12px;
+}
+
+main .progress-level-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    padding: 9px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+main .progress-level-item strong {
+    color: var(--text-main);
+}
+
+main .progress-level-item > span:last-child {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+main .progress-level-item.passed {
+    border-color: rgba(111, 190, 130, 0.38);
+    background: rgba(111, 190, 130, 0.08);
+}
+
+main .progress-level-item.failed {
+    border-color: rgba(236, 130, 117, 0.32);
+    background: rgba(236, 130, 117, 0.07);
+}
+
+main .game-task-puzzle .number-puzzle-grid {
+    display: grid;
+    width: min(390px, 100%);
+    grid-template-columns: repeat(var(--puzzle-size), minmax(0, 1fr));
+    gap: 6px;
+    margin: 8px auto 16px;
+}
+
+main .number-puzzle-cell {
+    display: grid;
+    min-width: 0;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--panel-raised);
+    color: var(--text-main);
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 800;
+}
+
+main .number-puzzle-cell.is-missing {
+    border: 2px dashed var(--accent-blue);
+    background: rgba(97, 212, 255, 0.1);
+    color: var(--accent-blue);
+}
+
+main .game-task-spelling .task-choice-list {
+    max-width: 580px;
+}
+
+main .game-task-difference .difference-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 660px;
+    margin: 0 auto;
+}
+
+main .difference-panel {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--page-bg);
+}
+
+main .difference-board-title {
+    min-height: 24px;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+main .difference-board {
+    display: grid;
+    grid-template-columns: repeat(var(--difference-size), minmax(0, 1fr));
+    gap: 4px;
+}
+
+main .difference-cell {
+    display: grid;
+    min-width: 0;
+    aspect-ratio: 1;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 5px;
+    background: var(--panel-bg);
+    color: var(--text-main);
+    font-size: clamp(12px, 3.2vw, 23px);
+    line-height: 1;
+}
+
+.runner-obstacle,
+.runner-player-spacer {
+    display: grid;
+    min-height: 40px;
+    place-items: center;
+}
+
+.runner-player {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 2px solid rgba(97, 212, 255, 0.62);
+    border-radius: 50%;
+    background: rgba(97, 212, 255, 0.12);
+    font-size: 17px;
+}
+
+button.difference-cell {
+    cursor: pointer;
+}
+
+button.difference-cell:hover {
+    border-color: var(--accent-blue);
+    background: var(--panel-raised);
+}
+
+button.difference-cell:focus-visible,
+main .progress-game-card > summary:focus-visible {
+    outline: 3px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+    .header {
+        display: grid;
+        grid-template-areas:
+            "brand nav login"
+            "controls controls controls";
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 6px 8px;
+        padding: 8px 12px;
+    }
+
+    .header > .brand {
+        grid-area: brand;
+    }
+
+    .header > .navbar {
+        grid-area: nav;
+        min-width: 0;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .header > .login-button {
+        grid-area: login;
+        width: auto;
+        margin: 0;
+    }
+
+    .header > .header-controls {
+        display: flex;
+        grid-area: controls;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .header-controls label {
+        display: grid;
+        flex: 0 1 190px;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 6px;
+    }
+
+    .header-controls select {
+        min-height: 34px;
+        padding: 5px 8px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header {
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 7px 10px;
+    }
+
+    .header > .navbar {
+        justify-content: space-evenly;
+    }
+
+    .header .navbar a {
+        min-height: 36px;
+        padding: 0 5px;
+        font-size: 11px;
+    }
+
+    .header .nav-badge {
+        display: none;
+    }
+
+    .header-controls {
+        gap: 8px;
+    }
+
+    .header-controls label {
+        flex: 1 1 0;
+        grid-template-columns: 1fr;
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    main .game-task-difference .difference-pair {
+        gap: 7px;
+    }
+
+    main .difference-panel {
+        padding: 6px;
     }
 }

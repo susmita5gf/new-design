@@ -15,7 +15,7 @@ service cloud.firestore {
             let data = request.resource.data;
             let scores = data.bestScores;
             return ownsProgress(userId)
-                && gameId in ['addition', 'subtraction', 'ludo', 'chess', 'memory', 'carrom', 'runner', 'iq', 'car', 'brain']
+                && gameId in ['addition', 'subtraction', 'ludo', 'chess', 'memory', 'carrom', 'runner', 'iq', 'car', 'brain', 'puzzle', 'words', 'difference']
                 && data.keys().hasOnly(['bestScores', 'updatedAt'])
                 && data.keys().hasAll(['bestScores', 'updatedAt'])
                 && data.updatedAt is timestamp
@@ -33,10 +33,59 @@ service cloud.firestore {
                 && validScore(scores, '10');
         }
 
+        function isRoomMember(roomCode) {
+            let room = get(/databases/$(database)/documents/onlineRooms/$(roomCode)).data;
+            return request.auth != null
+                && (request.auth.uid == room.hostUid || request.auth.uid == room.guestUid);
+        }
+
+        function validMemberData(roomCode, memberUid) {
+            let data = request.resource.data;
+            let room = get(/databases/$(database)/documents/onlineRooms/$(roomCode)).data;
+            return request.auth != null
+                && request.auth.uid == memberUid
+                && memberUid in [room.hostUid, room.guestUid]
+                && room.status == 'playing'
+                && data.keys().hasOnly(['score', 'completedTask', 'finished', 'updatedAt'])
+                && data.keys().hasAll(['score', 'completedTask', 'finished', 'updatedAt'])
+                && data.score is int
+                && data.score >= 0
+                && data.score <= 10
+                && data.completedTask is int
+                && data.completedTask >= 1
+                && data.completedTask <= 10
+                && data.score <= data.completedTask
+                && data.finished is bool
+                && (!data.finished || data.completedTask == 10)
+                && data.updatedAt is timestamp;
+        }
+
         match /users/{userId}/gameProgress/{gameId} {
             allow read: if ownsProgress(userId);
             allow create, update: if validProgress(userId, gameId);
             allow delete: if false;
+        }
+
+        match /onlineRooms/{roomCode} {
+            allow create, update, delete: if false;
+            allow read: if request.auth != null
+                && (request.auth.uid == resource.data.hostUid
+                || request.auth.uid == resource.data.guestUid);
+
+            match /members/{memberUid} {
+                allow read: if isRoomMember(roomCode);
+                allow create: if validMemberData(roomCode, memberUid);
+                allow update: if validMemberData(roomCode, memberUid)
+                    && request.resource.data.score >= resource.data.score
+                    && request.resource.data.completedTask >= resource.data.completedTask
+                    && (resource.data.finished != true || request.resource.data.finished == true);
+                allow delete: if false;
+            }
+
+            match /messages/{messageId} {
+                allow read: if isRoomMember(roomCode);
+                allow create, update, delete: if false;
+            }
         }
     }
 }
