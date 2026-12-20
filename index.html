@@ -26,23 +26,12 @@
             <a href="#progress" id="navProgress"><span class="nav-icon" aria-hidden="true">◷</span><span data-i18n="progress">অগ্রগতি</span></a>
             <a href="#about" id="navAbout"><span class="nav-icon" aria-hidden="true">?</span><span data-i18n="about">নিয়ম</span></a>
         </nav>
-        <div class="header-controls">
-            <label>
-                <span data-i18n="language">ভাষা</span>
-                <select id="languageSelect" aria-label="Language" data-i18n-aria-label="language">
-                    <option value="bn">বাংলা</option>
-                    <option value="en">English</option>
-                </select>
-            </label>
-            <label>
-                <span data-i18n="theme">থিম</span>
-                <select id="themeSelect" aria-label="Theme" data-i18n-aria-label="theme">
-                    <option value="auto" data-i18n="themeAuto">অটো</option>
-                    <option value="light" data-i18n="themeLight">লাইট</option>
-                    <option value="dark" data-i18n="themeDark">ডার্ক</option>
-                </select>
-            </label>
-        </div>
+        <button class="settings-button" id="settingsButton" type="button" aria-label="Settings" data-i18n-aria-label="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path>
+                <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2v-.48A1.7 1.7 0 0 0 12.34 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.38 15a1.7 1.7 0 0 0-1.56-1.03H7.3v-2h.52A1.7 1.7 0 0 0 9.38 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.4 6.64l.06.06A1.7 1.7 0 0 0 12.34 6.36 1.7 1.7 0 0 0 13.42 4.8V4.3h2v.5A1.7 1.7 0 0 0 16.44 6.36a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.4 9.32 1.7 1.7 0 0 0 20.96 10.35v2H20.44A1.7 1.7 0 0 0 19.4 15Z"></path>
+            </svg>
+        </button>
         <button class="login-button" id="loginButton" type="button">
             <span class="login-button-icon" aria-hidden="true">
                 <svg class="login-user-icon" viewBox="0 0 24 24" focusable="false">
@@ -70,17 +59,10 @@
             <h2 data-i18n="rulesTitle">গেমের নিয়ম</h2>
             <p class="rules-intro" data-i18n="rulesIntro">প্রতিটি গেমের লক্ষ্য ও জেতার নিয়ম দেখুন।</p>
             <div class="rules-grid">
-                <article><h3 data-i18n="game.addition.title">যোগ</h3><ul><li data-i18n="game.addition.ruleHow">১০টি যোগের প্রশ্নের উত্তর দিন।</li><li data-i18n="game.addition.ruleGoal">৭টি সঠিক হলে পাস; ৯টি হলে গোল্ড ব্যাজ।</li></ul></article>
-                <article><h3 data-i18n="game.subtraction.title">বিয়োগ</h3><ul><li data-i18n="game.subtraction.ruleHow">১০টি বিয়োগের প্রশ্নের উত্তর দিন।</li><li data-i18n="game.subtraction.ruleGoal">৭টি সঠিক হলে পাস; ৯টি হলে গোল্ড ব্যাজ।</li></ul></article>
-                <article><h3 data-i18n="game.ludo.title">লুডু কৌশল</h3><ul><li data-i18n="game.ludo.ruleHow">ছক্কার পর কোন ঘুঁটি তারায় পৌঁছাবে বেছে নিন।</li><li data-i18n="game.ludo.ruleGoal">১০টির মধ্যে ৭টি চাল ঠিক হলে লেভেল পাস।</li></ul></article>
+                <article><h3 data-i18n="game.ludo.title">লুডু</h3><ul><li data-i18n="game.ludo.ruleHow">ছক্কার পর বৈধ ঘুঁটি বেছে নড়ান।</li><li data-i18n="game.ludo.ruleGoal">১০টির মধ্যে ৭টি চাল ঠিক হলে লেভেল পাস।</li></ul></article>
                 <article><h3 data-i18n="game.chess.title">দাবার কৌশল</h3><ul><li data-i18n="game.chess.ruleHow">বোর্ড দেখে বৈধ চাল দিয়ে টার্গেট ধরুন।</li><li data-i18n="game.chess.ruleGoal">১০টির মধ্যে ৭টি অবস্থান ঠিক সমাধান করুন।</li></ul></article>
                 <article><h3 data-i18n="game.memory.title">মেমোরি ম্যাচ</h3><ul><li data-i18n="game.memory.ruleHow">চিহ্নগুলো মনে রেখে একই জোড়া বের করুন।</li><li data-i18n="game.memory.ruleGoal">১০টির মধ্যে ৭টি বোর্ড শেষ করলে পাস।</li></ul></article>
-                <article><h3 data-i18n="game.carrom.title">ক্যারম</h3><ul><li data-i18n="game.carrom.ruleHow">বোর্ড দেখে সঠিক ব্যাংক শট বেছে নিন।</li><li data-i18n="game.carrom.ruleGoal">১০টির মধ্যে ৭টি শট ঠিক হলে পাস।</li></ul></article>
-                <article><h3 data-i18n="game.runner.title">রানার</h3><ul><li data-i18n="game.runner.ruleHow">লেন দেখে বাধাহীন পথ বেছে নিন।</li><li data-i18n="game.runner.ruleGoal">১০টির মধ্যে ৭টি বাধা এড়ালে পাস।</li></ul></article>
-                <article><h3 data-i18n="game.iq.title">আইকিউ প্যাটার্ন</h3><ul><li data-i18n="game.iq.ruleHow">সংখ্যার প্যাটার্ন দেখে পরের সংখ্যা বেছে নিন।</li><li data-i18n="game.iq.ruleGoal">১০টির মধ্যে ৭টি ধারা ঠিক হলে পাস।</li></ul></article>
-                <article><h3 data-i18n="game.car.title">কার ট্র্যাক</h3><ul><li data-i18n="game.car.ruleHow">ট্র্যাক দেখে নিরাপদ পথ বেছে নিন।</li><li data-i18n="game.car.ruleGoal">১০টির মধ্যে ৭টি পথ নিরাপদ হলে পাস।</li></ul></article>
-                <article><h3 data-i18n="game.brain.title">ব্রেইন সিকোয়েন্স</h3><ul><li data-i18n="game.brain.ruleHow">রঙগুলো দেখে একই ক্রমে বেছে নিন।</li><li data-i18n="game.brain.ruleGoal">১০টির মধ্যে ৭টি ধারা ঠিক বললে পাস।</li></ul></article>
-                <article><h3 data-i18n="game.puzzle.title">নাম্বার গ্রিড</h3><ul><li data-i18n="game.puzzle.ruleHow">গ্রিড দেখে ফাঁকা ঘরের সঠিক সংখ্যা বেছে নিন।</li><li data-i18n="game.puzzle.ruleGoal">১০টির মধ্যে ৭টি গ্রিড ঠিক করলে পাস। শুরু থেকেই সব লেভেল খোলা।</li></ul></article>
+                <article><h3 data-i18n="game.runner.title">রেস</h3><ul><li data-i18n="game.runner.ruleHow">লেন দেখে বাধাহীন পথ বেছে নিন।</li><li data-i18n="game.runner.ruleGoal">১০টির মধ্যে ৭টি বাধা এড়ালে পাস।</li></ul></article>
                 <article><h3 data-i18n="game.words.title">শব্দের বানান</h3><ul><li data-i18n="game.words.ruleHow">সূত্রটি পড়ে সঠিক বানান বেছে নিন।</li><li data-i18n="game.words.ruleGoal">১০টির মধ্যে ৭টি শব্দ ঠিক হলে পাস। শুরু থেকেই সব লেভেল খোলা।</li></ul></article>
                 <article><h3 data-i18n="game.difference.title">পার্থক্য খুঁজুন</h3><ul><li data-i18n="game.difference.ruleHow">দুটি গ্রিড মিলিয়ে ডান পাশের বদলে যাওয়া ঘরটি বেছে নিন।</li><li data-i18n="game.difference.ruleGoal">১০টির মধ্যে ৭টি পার্থক্য খুঁজলে পাস। শুরু থেকেই সব লেভেল খোলা।</li></ul></article>
             </div>
@@ -102,29 +84,12 @@
             <p class="games-subtitle" data-i18n="gamesSubtitle">চ্যালেঞ্জ বেছে নিয়ে কীভাবে খেলবেন ঠিক করুন।</p>
             <div class="game-filters" role="group" aria-label="Game categories" data-i18n-aria-label="gamesTitle">
                 <button class="game-filter is-active" type="button" data-category="all" data-i18n="allGames">সব</button>
-                <button class="game-filter" type="button" data-category="numbers" data-i18n="categoryNumbers">সংখ্যা</button>
                 <button class="game-filter" type="button" data-category="board" data-i18n="categoryBoard">বোর্ড</button>
                 <button class="game-filter" type="button" data-category="action" data-i18n="categoryAction">অ্যাকশন</button>
                 <button class="game-filter" type="button" data-category="mind" data-i18n="categoryMind">মস্তিষ্ক</button>
             </div>
 
             <div class="mode-container">
-                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="addition" data-category="numbers">
-                    <span class="game-icon">+</span>
-                    <span class="game-tag" data-i18n="game.addition.tag">সংখ্যা মেলান</span>
-                    <h3 data-i18n="game.addition.title">যোগ</h3>
-                    <p data-i18n="game.addition.card">যোগ করে সঠিক উত্তর বেছে নিন।</p>
-                    <span class="card-action"><span data-i18n="chooseGame">গেম বাছুন</span><span aria-hidden="true">↗</span></span>
-                </a>
-
-                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="subtraction" data-category="numbers">
-                    <span class="game-icon">−</span>
-                    <span class="game-tag" data-i18n="game.subtraction.tag">দ্রুত ভাবুন</span>
-                    <h3 data-i18n="game.subtraction.title">বিয়োগ</h3>
-                    <p data-i18n="game.subtraction.card">বিয়োগ করে সঠিক উত্তর খুঁজুন।</p>
-                    <span class="card-action"><span data-i18n="chooseGame">গেম বাছুন</span><span aria-hidden="true">↗</span></span>
-                </a>
-
                 <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="ludo" data-game="ludo" data-category="board">
                     <span class="game-icon" aria-hidden="true">
                         <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
@@ -137,8 +102,8 @@
                         </svg>
                     </span>
                     <span class="game-tag" data-i18n="game.ludo.tag">বোর্ড কৌশল</span>
-                    <h3 data-i18n="game.ludo.title">লুডু কৌশল</h3>
-                    <p data-i18n="game.ludo.card">ছক্কা অনুযায়ী ঘুঁটিকে তারায় নিন।</p>
+                    <h3 data-i18n="game.ludo.title">লুডু</h3>
+                    <p data-i18n="game.ludo.card">ছক্কা ঘুরিয়ে ঘুঁটি বোর্ডে নড়ান।</p>
                     <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
                 </a>
 
@@ -170,23 +135,6 @@
                     <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
                 </a>
 
-                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="carrom" data-game="carrom" data-category="board">
-                    <span class="game-icon" aria-hidden="true">
-                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-                            <circle cx="32" cy="32" r="25" fill="#f4d891"/>
-                            <circle cx="32" cy="32" r="19" fill="#79582e"/>
-                            <circle cx="32" cy="32" r="14" fill="#f8e9c2"/>
-                            <circle cx="32" cy="32" r="5" fill="#c94e55"/>
-                            <circle cx="17" cy="20" r="3" fill="#26324a"/>
-                            <circle cx="46" cy="42" r="3" fill="#26324a"/>
-                        </svg>
-                    </span>
-                    <span class="game-tag" data-i18n="game.carrom.tag">ক্যারম দক্ষতা</span>
-                    <h3 data-i18n="game.carrom.title">ক্যারম</h3>
-                    <p data-i18n="game.carrom.card">ব্যাংক শটে কয়েনকে নির্দিষ্ট পকেটে পাঠান।</p>
-                    <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
-                </a>
-
                 <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="runner" data-game="runner" data-category="action">
                     <span class="game-icon" aria-hidden="true">
                         <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
@@ -197,66 +145,8 @@
                         </svg>
                     </span>
                     <span class="game-tag" data-i18n="game.runner.tag">দৌড়</span>
-                    <h3 data-i18n="game.runner.title">রানার</h3>
-                    <p data-i18n="game.runner.card">বাধা এড়িয়ে ফাঁকা লেন বেছে নিন।</p>
-                    <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
-                </a>
-
-                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="iq" data-game="iq" data-category="mind">
-                    <span class="game-icon" aria-hidden="true">
-                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-                            <path d="M20 6h24l14 20-14 32H20L6 26z" fill="#b7f36b"/>
-                            <path d="M22 22c1-6 18-7 19 1 1 5-7 7-8 12" fill="none" stroke="#23412a" stroke-width="5" stroke-linecap="round"/>
-                            <circle cx="33" cy="44" r="3" fill="#23412a"/>
-                        </svg>
-                    </span>
-                    <span class="game-tag" data-i18n="game.iq.tag">যুক্তি</span>
-                    <h3 data-i18n="game.iq.title">আইকিউ প্যাটার্ন</h3>
-                    <p data-i18n="game.iq.card">সংখ্যার ধারার নিয়ম খুঁজে পরের সংখ্যা বলুন।</p>
-                    <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
-                </a>
-
-                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="car" data-game="car" data-category="action">
-                    <span class="game-icon" aria-hidden="true">
-                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-                            <path d="M14 37l5-13c1-3 4-5 7-5h14c3 0 6 2 8 5l5 13 4 4v11h-7a7 7 0 0 1-14 0h-7a7 7 0 0 1-14 0h-4V41z" fill="#ff9e8e"/>
-                            <path d="M22 26h17c2 0 3 1 4 3l3 8H18l3-9c0-1 1-2 1-2z" fill="#ffd7cc"/>
-                            <circle cx="24" cy="51" r="5" fill="#25233b"/>
-                            <circle cx="47" cy="51" r="5" fill="#25233b"/>
-                        </svg>
-                    </span>
-                    <span class="game-tag" data-i18n="game.car.tag">পথ পরিকল্পনা</span>
-                    <h3 data-i18n="game.car.title">কার ট্র্যাক</h3>
-                    <p data-i18n="game.car.card">বাধা এড়িয়ে নিরাপদ রাস্তা বেছে নিন।</p>
-                    <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
-                </a>
-
-                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="brain" data-game="brain" data-category="mind">
-                    <span class="game-icon" aria-hidden="true">
-                        <svg class="game-art" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-                            <path d="M31 10c-7-8-18-2-17 7-8 1-11 12-5 17-5 8 1 17 9 17 3 8 12 9 16 3V15c0-2-1-4-3-5z" fill="#f0abff"/>
-                            <path d="M33 10c7-8 18-2 17 7 8 1 11 12 5 17 5 8-1 17-9 17-3 8-12 9-16 3V15c0-2 1-4 3-5z" fill="#d888f2"/>
-                            <path d="M18 22c6 0 7 5 4 9m-4 10c6-1 9-5 8-10m20-9c-6 0-7 5-4 9m4 10c-6-1-9-5-8-10" fill="none" stroke="#63386e" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <span class="game-tag" data-i18n="game.brain.tag">মনোযোগ</span>
-                    <h3 data-i18n="game.brain.title">ব্রেইন সিকোয়েন্স</h3>
-                    <p data-i18n="game.brain.card">রঙের ধারা মনে রেখে একইভাবে বলুন।</p>
-                    <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
-                </a>
-
-                <a class="mode-card mode-btn game-launch-card" href="#game" data-mode="puzzle" data-game="puzzle" data-category="mind">
-                    <span class="game-icon" aria-hidden="true">
-                        <svg class="game-art" viewBox="0 0 64 64" focusable="false">
-                            <rect x="8" y="8" width="48" height="48" rx="12" fill="#d9e8ff"/>
-                            <path d="M24 12v40M40 12v40M12 24h40M12 40h40" stroke="#46699c" stroke-width="3"/>
-                            <rect x="25" y="25" width="14" height="14" rx="3" fill="#7fa7ec"/>
-                            <path d="M29 32h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <span class="game-tag" data-i18n="game.puzzle.tag">যুক্তির গ্রিড</span>
-                    <h3 data-i18n="game.puzzle.title">নাম্বার গ্রিড</h3>
-                    <p data-i18n="game.puzzle.card">সারি ও কলামের সূত্র মেলিয়ে নাম্বার গ্রিড পূরণ করুন।</p>
+                    <h3 data-i18n="game.runner.title">রেস</h3>
+                    <p data-i18n="game.runner.card">বাধা এড়িয়ে দ্রুত ফাঁকা লেন বেছে নিন।</p>
                     <span class="card-action"><span data-i18n="playGame">খেলুন</span><span aria-hidden="true">↗</span></span>
                 </a>
 
@@ -406,6 +296,25 @@
                 <button class="login-submit" id="loginSubmitButton" type="submit" data-i18n="authLogin">লগ ইন</button>
             </div>
             <button class="login-mode-toggle" id="authModeToggle" type="button" data-i18n="authNeedAccount">নতুন অ্যাকাউন্ট? সাইন আপ</button>
+        </form>
+    </dialog>
+
+    <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+        <form class="settings-form" id="settingsForm" method="dialog">
+            <button class="settings-close" id="closeSettingsBtn" type="button" aria-label="Close" data-i18n-aria-label="close">×</button>
+            <span class="settings-kicker" data-i18n="settings">Settings</span>
+            <h2 id="settingsTitle" data-i18n="settings">Settings</h2>
+            <label for="languageSelect" data-i18n="language">Language</label>
+            <select id="languageSelect" aria-label="Language" data-i18n-aria-label="language">
+                <option value="bn">বাংলা</option>
+                <option value="en">English</option>
+            </select>
+            <label for="themeSelect" data-i18n="theme">Theme</label>
+            <select id="themeSelect" aria-label="Theme" data-i18n-aria-label="theme">
+                <option value="auto" data-i18n="themeAuto">Auto</option>
+                <option value="light" data-i18n="themeLight">Light</option>
+                <option value="dark" data-i18n="themeDark">Dark</option>
+            </select>
         </form>
     </dialog>
 

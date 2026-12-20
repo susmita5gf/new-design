@@ -15,7 +15,7 @@ service cloud.firestore {
             let data = request.resource.data;
             let scores = data.bestScores;
             return ownsProgress(userId)
-                && gameId in ['addition', 'subtraction', 'ludo', 'chess', 'memory', 'carrom', 'runner', 'iq', 'car', 'brain', 'puzzle', 'words', 'difference']
+                && gameId in ['ludo', 'chess', 'memory', 'runner', 'words', 'difference']
                 && data.keys().hasOnly(['bestScores', 'updatedAt'])
                 && data.keys().hasAll(['bestScores', 'updatedAt'])
                 && data.updatedAt is timestamp

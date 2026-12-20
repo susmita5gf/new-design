@@ -1,19 +1,9 @@
 (function () {
     const games = {
-        addition: {
-            title: "Addition",
-            description: "Build each total by choosing the correct sum.",
-            rules: "Solve 10 addition questions. Each correct answer earns 10 points."
-        },
-        subtraction: {
-            title: "Subtraction",
-            description: "Find the difference without dropping below zero.",
-            rules: "Solve 10 subtraction questions. Each correct answer earns 10 points."
-        },
         ludo: {
-            title: "Ludo Tactics",
-            description: "Use the dice to move a pawn onto the target square.",
-            rules: "For each turn, choose the pawn that lands exactly on the star after the dice roll. Get 7 of 10 turns right to pass; all levels are open from the start."
+            title: "Ludo",
+            description: "Roll the dice and move your pawns around the board.",
+            rules: "Choose a pawn after each roll and reach the finish before the computer. Get 7 of 10 turns right to pass."
         },
         chess: {
             title: "Chess Tactics",
@@ -25,36 +15,10 @@
             description: "Turn over cards and find the matching pair.",
             rules: "Study the card board and reveal two matching symbols. Clear 7 of 10 boards to pass; all levels are open from the start."
         },
-        carrom: {
-            title: "Carrom",
-            description: "Choose the bank shot that sends the coin toward the pocket.",
-            rules: "Read the striker, coin and pocket positions, then choose the matching shot. Complete 10 shot puzzles per level."
-        },
         runner: {
-            title: "Runner",
-            description: "React to each obstacle and pick a clear lane.",
-            rules: "Choose a lane without an obstacle on each run. Avoid at least 7 of 10 obstacles to pass; all levels are open from the start."
-        },
-        iq: {
-            title: "IQ Patterns",
-            description: "Spot the rule and complete the number sequence.",
-            rules: "Find the missing number in each pattern. Each level contains 10 logic questions."
-        },
-        car: {
-            title: "Car Track",
-            description: "Plan a route through the turns and reach the finish.",
-            rules: "Choose the route that follows the track without hitting a barrier. Complete 7 of 10 routes to pass; all levels are open from the start."
-        },
-        brain: {
-            title: "Brain Sequence",
-            description: "Remember the color sequence and repeat it.",
-            rules: "Watch each sequence, then repeat it in order. Repeat 7 of 10 sequences correctly to pass; all levels are open from the start."
-        },
-        puzzle: {
-            title: "Number Grid",
-            description: "Complete the number grid using row and column clues.",
-            rules: "Fill the missing number in a Latin-style grid. Each row and column uses every number once.",
-            supportsOnline: false
+            title: "Race",
+            description: "React quickly and choose the safe lane.",
+            rules: "Choose a lane without an obstacle on each run. Avoid at least 7 of 10 obstacles to pass."
         },
         words: {
             title: "Word Spell",
@@ -72,6 +36,7 @@
 
     const colorNames = ["Blue", "Lime", "Violet", "Coral"];
     const colorValues = ["#61d4ff", "#b7f36b", "#ad8bff", "#ff9e8e"];
+    const ludoStates = new Map();
     const spellingBands = [
         ["sun", "pen", "cat", "book"],
         ["bird", "river", "flower", "cloud"],
@@ -161,33 +126,150 @@
     }
 
     function renderLudo(level, round, prompt, root, onAnswer, random) {
-        const goal = 12 + level;
-        const dice = 1 + Math.floor(random() * 6);
-        const winningPosition = goal - dice;
-        const positions = [winningPosition];
-
-        while (positions.length < 4) {
-            const position = Math.floor(random() * goal);
-            if (position !== winningPosition && !positions.includes(position)) {
-                positions.push(position);
-            }
+        root.replaceChildren();
+        const stateKey = `ludo:${level}`;
+        let state = ludoStates.get(stateKey);
+        if (!state) {
+            state = {
+                dice: 1 + Math.floor(random() * 6),
+                player: [-1, -1, -1, -1],
+                computer: [-1, -1, -1, -1]
+            };
+            ludoStates.set(stateKey, state);
         }
 
-        prompt.textContent = t("ludo", { dice, goal });
+        const path = [
+            [6, 1], [6, 2], [6, 3], [6, 4], [6, 5],
+            [5, 6], [4, 6], [3, 6], [2, 6], [1, 6], [0, 6], [0, 7],
+            [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8],
+            [6, 9], [6, 10], [6, 11], [6, 12], [6, 13], [6, 14], [7, 14],
+            [8, 14], [8, 13], [8, 12], [8, 11], [8, 10], [8, 9],
+            [9, 8], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8], [14, 7],
+            [14, 6], [13, 6], [12, 6], [11, 6], [10, 6], [9, 6],
+            [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0], [7, 0]
+        ];
+        const safeCells = new Set(["6,1", "1,6", "8,13", "13,8"]);
+
+        prompt.textContent = t("ludoDice", { dice: state.dice });
         root.classList.add("game-task-ludo");
 
         const board = element("div", "ludo-board");
-        const track = element("div", "ludo-track", t("ludoTrack", { dice, goal }));
-        board.appendChild(track);
-        const pawns = element("div", "ludo-pawns");
-        positions.forEach((position, index) => {
-            const pawn = makeButton(t("pawn", { number: index + 1, square: position }), "ludo-pawn", () => {
-                onAnswer(position + dice === goal);
-            });
-            pawn.style.setProperty("--pawn-color", colorValues[index]);
-            pawns.appendChild(pawn);
+        const diceButton = makeButton(String(state.dice), "ludo-dice", () => {
+            state.dice = 1 + Math.floor(random() * 6);
+            renderLudo(level, round, prompt, root, onAnswer, random);
         });
-        board.appendChild(pawns);
+        diceButton.setAttribute("aria-label", t("ludoRollDice"));
+        board.appendChild(diceButton);
+
+        const grid = element("div", "ludo-grid");
+        for (let row = 0; row < 15; row += 1) {
+            for (let column = 0; column < 15; column += 1) {
+                const cell = element("span", "ludo-cell");
+                const key = `${row},${column}`;
+                if (row <= 5 && column <= 5) {
+                    cell.classList.add("ludo-home-green");
+                } else if (row <= 5 && column >= 9) {
+                    cell.classList.add("ludo-home-yellow");
+                } else if (row >= 9 && column <= 5) {
+                    cell.classList.add("ludo-home-blue");
+                } else if (row >= 9 && column >= 9) {
+                    cell.classList.add("ludo-home-red");
+                } else if (row >= 6 && row <= 8 && column >= 6 && column <= 8) {
+                    cell.classList.add("ludo-home-triangle");
+                }
+                if (row === 7 && column >= 1 && column <= 5) {
+                    cell.classList.add("ludo-home-lane-green");
+                } else if (column === 7 && row >= 1 && row <= 5) {
+                    cell.classList.add("ludo-home-lane-yellow");
+                } else if (row === 7 && column >= 9 && column <= 13) {
+                    cell.classList.add("ludo-home-lane-red");
+                } else if (column === 7 && row >= 9 && row <= 13) {
+                    cell.classList.add("ludo-home-lane-blue");
+                }
+                if (path.some(([pathRow, pathColumn]) => pathRow === row && pathColumn === column)) {
+                    cell.classList.add("ludo-track-cell");
+                }
+                if (safeCells.has(key)) {
+                    cell.textContent = "★";
+                    cell.classList.add("ludo-safe-cell");
+                }
+                grid.appendChild(cell);
+            }
+        }
+
+        function putPawn(progress, className, label, baseRow, baseColumn) {
+            const coordinates = progress < 0
+                ? [baseRow, baseColumn]
+                : progress >= path.length
+                    ? [7, 7]
+                    : path[progress];
+            const cellIndex = coordinates[0] * 15 + coordinates[1];
+            const pawn = element("span", `ludo-token ${className}`, "●");
+            pawn.setAttribute("aria-label", label);
+            grid.children[cellIndex].appendChild(pawn);
+        }
+
+        state.player.forEach((progress, index) => {
+            const basePositions = [[2, 2], [2, 4], [4, 2], [4, 4]];
+            putPawn(progress, "ludo-token-player", `Pawn ${index + 1}`, basePositions[index][0], basePositions[index][1]);
+        });
+        state.computer.forEach((progress, index) => {
+            const basePositions = [[10, 10], [10, 12], [12, 10], [12, 12]];
+            putPawn(progress, "ludo-token-computer", `Computer pawn ${index + 1}`, basePositions[index][0], basePositions[index][1]);
+        });
+        board.appendChild(grid);
+
+        const controls = element("div", "ludo-controls");
+        state.player.forEach((progress, index) => {
+            const canMove = progress < 0
+                ? state.dice === 6
+                : progress + state.dice <= path.length;
+            const pawn = makeButton(
+                t("pawnMove", { number: index + 1, position: progress }),
+                "ludo-pawn",
+                () => {
+                    if (!canMove) {
+                        onAnswer(false);
+                        return;
+                    }
+
+                    state.player[index] = progress < 0 ? 0 : progress + state.dice;
+
+                    const movedPosition = state.player[index];
+                    if (movedPosition < path.length) {
+                        const movedCell = path[movedPosition].join(",");
+                        if (!safeCells.has(movedCell)) {
+                            state.computer.forEach((computerPosition, computerIndex) => {
+                                if (computerPosition >= 0 && computerPosition < path.length &&
+                                    path[computerPosition].join(",") === movedCell) {
+                                    state.computer[computerIndex] = -1;
+                                }
+                            });
+                        }
+                    }
+
+                    const movableComputer = state.computer
+                        .map((computerPosition, computerIndex) => ({ computerPosition, computerIndex }))
+                        .filter(({ computerPosition }) =>
+                            computerPosition < 0
+                                ? state.dice === 6
+                                : computerPosition + state.dice <= path.length
+                        );
+                    if (movableComputer.length > 0) {
+                        const choice = movableComputer[Math.floor(random() * movableComputer.length)];
+                        state.computer[choice.computerIndex] = choice.computerPosition < 0
+                            ? 0
+                            : choice.computerPosition + state.dice;
+                    }
+
+                    onAnswer(true);
+                }
+            );
+            pawn.style.setProperty("--pawn-color", colorValues[index]);
+            pawn.disabled = !canMove;
+            controls.appendChild(pawn);
+        });
+        board.appendChild(controls);
         root.appendChild(board);
     }
 
@@ -615,6 +697,11 @@
     window.ArcadeGameCatalog = {
         all: games,
         get: gameId => games[gameId],
-        render
+        render,
+        reset: gameId => {
+            if (gameId === "ludo") {
+                ludoStates.clear();
+            }
+        }
     };
 })();

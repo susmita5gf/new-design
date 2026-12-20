@@ -11,6 +11,9 @@ const loginButtonLabel = document.getElementById("loginButtonLabel");
 const languageSelect = document.getElementById("languageSelect");
 const themeSelect = document.getElementById("themeSelect");
 const loginDialog = document.getElementById("loginDialog");
+const settingsDialog = document.getElementById("settingsDialog");
+const settingsButton = document.getElementById("settingsButton");
+const closeSettingsBtn = document.getElementById("closeSettingsBtn");
 const loginForm = document.getElementById("loginForm");
 const loginEmailInput = document.getElementById("loginEmail");
 const loginPasswordInput = document.getElementById("loginPassword");
@@ -655,6 +658,9 @@ function startGame(level) {
     }
 
     selectedLevel = level;
+    if (selectedGameId === "ludo" && typeof gameCatalog.reset === "function") {
+        gameCatalog.reset("ludo");
+    }
     questionNumber = 1;
     correctCount = 0;
     computerCorrectCount = 0;
@@ -1221,6 +1227,13 @@ document.querySelectorAll(".game-launch-card").forEach(card => {
     });
 });
 document.getElementById("closeLoginBtn").addEventListener("click", () => loginDialog.close());
+settingsButton.addEventListener("click", () => settingsDialog.showModal());
+closeSettingsBtn.addEventListener("click", () => settingsDialog.close());
+settingsDialog.addEventListener("click", event => {
+    if (event.target === settingsDialog) {
+        settingsDialog.close();
+    }
+});
 loginButton.addEventListener("click", () => {
     loginError.textContent = firebaseSetupError;
     loginForm.reset();

@@ -39,7 +39,7 @@ This package is an instruction/configuration starter, not a separate AI model. C
 
 ## Math Arcade
 
-Math Arcade is a static HTML, CSS, and JavaScript game site. It includes 13 games, Bengali/English text, theme selection, 10 open levels per game, score/pass tracking, and account-based cloud progress. The three newest games—Number Grid, Word Spell, and Spot the Difference—currently support Vs Computer only. The computer score is a simulated rival score, not an AI that independently solves each challenge.
+Math Arcade is a static HTML, CSS, and JavaScript game site. It includes six polished games: Ludo, Chess Tactics, Memory Match, Spot the Difference, Word Spell, and Race. It has Bengali/English text, Settings for language and theme, 10 open levels per game, pass/fail tracking, and account-based cloud progress. The computer opponent is a simulated rival for the scoring mode.
 
 ### Project files
 
@@ -47,7 +47,7 @@ Math Arcade is a static HTML, CSS, and JavaScript game site. It includes 13 game
 - `style.css` — responsive layout, game boards, progress tracker, and theme styles.
 - `script.js` — navigation, game session/scoring, pass/fail states, Firebase Authentication, and Firestore progress reads/writes.
 - `localization.js` — Bengali and English UI text, rules, and game prompts.
-- `arcade-games.js` — the 13 challenge renderers. Each level contains 10 tasks.
+- `arcade-games.js` — the six game renderers. Each level contains 10 tasks or turns.
 - `firebase-config.js` — the Firebase Web App configuration object used by the static frontend.
 - `firestore.rules` — owner-only progress access and rules for online rooms/matches.
 - `functions/index.js` — callable Cloud Functions for online room operations, chat, rate limits, reports, and blocks.
@@ -111,7 +111,7 @@ The CLI uses the existing `firebase.json` and deploys `firestore.rules`; no `fir
 
 ### Enable online rooms, matches, and chat
 
-The original 10 games support the existing Online 1v1 flow. The three new games are deliberately computer-only for now: the UI disables Online 1v1 for them, and they are not added to the server's allowed online-game list.
+Ludo, Chess Tactics, Memory Match, Race, Word Spell, and Spot the Difference currently use Vs Computer. Online 1v1 support remains a separate future feature and is not enabled by this static game configuration.
 
 Cloud Functions run on Node.js 20. From the project root, select the same Firebase project and deploy both services:
 
@@ -147,5 +147,5 @@ Cloud behavior cannot be confirmed until you provide your own Firebase project c
 - **Firebase failed to load:** check the internet connection and browser access to the Firebase CDN scripts in `index.html`.
 - **Login is blocked:** confirm Email/Password is enabled and the current hostname is in Authorized domains.
 - **Permission denied while saving progress:** deploy the latest `firestore.rules` to the same Firebase project configured in `firebase-config.js`.
-- **Online buttons are unavailable:** sign in and deploy Cloud Functions; online matching is not enabled for Number Grid, Word Spell, or Spot the Difference.
+- **Online buttons are unavailable:** the six polished games currently use Vs Computer. Online 1v1 requires separate matchmaking implementation and deployment.
 - **Functions deployment fails:** confirm the selected project, Node.js 20 compatibility, Firebase CLI authentication, and any required billing setup.

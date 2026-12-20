@@ -7,8 +7,7 @@ admin.initializeApp();
 const db = admin.firestore();
 const region = "us-central1";
 const allowedGames = new Set([
-    "addition", "subtraction", "ludo", "chess", "memory",
-    "carrom", "runner", "iq", "car", "brain"
+    "ludo", "chess", "memory", "runner", "words", "difference"
 ]);
 const roomCodePattern = /^[A-HJ-NP-Z2-9]{6}$/;
 const roomCodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

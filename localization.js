@@ -15,6 +15,7 @@
             themeAuto: "Auto",
             themeLight: "Light",
             themeDark: "Dark",
+            settings: "Settings",
             homeKicker: "YOUR DAILY BRAIN BOOST",
             homeTitle: "Math can be an adventure.",
             homeDescription: "Choose a challenge, improve your skills, and compete for points.",
@@ -184,11 +185,11 @@
                     ruleGoal: "Get 7 correct to pass; 9 earns a Gold badge."
                 },
                 ludo: {
-                    title: "Ludo Tactics",
+                    title: "Ludo",
                     tag: "BOARD STRATEGY",
-                    card: "Use the dice to move a pawn onto the target.",
-                    description: "Read the dice and move a pawn onto the star.",
-                    ruleHow: "Choose the pawn that reaches the star with the dice roll.",
+                    card: "Roll the dice and move your pawn around the board.",
+                    description: "Roll the dice, choose a pawn, and race around the board.",
+                    ruleHow: "Choose a pawn that can move legally after the dice roll.",
                     ruleGoal: "Get 7 of 10 moves right to pass the level."
                 },
                 chess: {
@@ -216,7 +217,7 @@
                     ruleGoal: "Get 7 of 10 shots right to pass the level."
                 },
                 runner: {
-                    title: "Runner",
+                    title: "Race",
                     tag: "ARCADE RUN",
                     card: "Choose a clear lane and avoid each obstacle.",
                     description: "React to each obstacle and pick a clear lane.",
@@ -274,6 +275,9 @@
             },
             prompt: {
                 ludo: "The dice shows {dice}. Which pawn lands on the star at square {goal}?",
+                ludoDice: "Roll: {dice}. Choose a pawn to move.",
+                pawnMove: "Pawn {number} · position {position}",
+                ludoRollDice: "Roll the dice",
                 ludoTrack: "START · MOVE {dice} · ★ {goal}",
                 pawn: "Pawn {number} · square {square}",
                 chess: "Capture the target with the {piece}.",
@@ -371,6 +375,7 @@
             themeAuto: "অটো",
             themeLight: "লাইট",
             themeDark: "ডার্ক",
+            settings: "সেটিংস",
             homeKicker: "প্রতিদিনের ব্রেইন বুস্ট",
             homeTitle: "অঙ্ক হোক মজার চ্যালেঞ্জ।",
             homeDescription: "চ্যালেঞ্জ বেছে নিন, দক্ষতা বাড়ান এবং পয়েন্টের জন্য খেলুন।",
@@ -540,11 +545,11 @@
                     ruleGoal: "৭টি সঠিক হলে পাস; ৯টি হলে গোল্ড ব্যাজ।"
                 },
                 ludo: {
-                    title: "লুডু কৌশল",
+                    title: "লুডু",
                     tag: "বোর্ড কৌশল",
-                    card: "ছক্কা অনুযায়ী ঘুঁটিকে তারায় নিন।",
-                    description: "ছক্কার মান দেখে ঘুঁটিকে তারায় পৌঁছান।",
-                    ruleHow: "ছক্কার পর কোন ঘুঁটি তারায় পৌঁছাবে বেছে নিন।",
+                    card: "ছক্কা ঘুরিয়ে ঘুঁটি বোর্ডে নড়ান।",
+                    description: "ছক্কা ঘুরিয়ে বৈধ ঘুঁটি বেছে বোর্ডে এগোন।",
+                    ruleHow: "ছক্কার মান অনুযায়ী বৈধ ঘুঁটি বেছে নিন।",
                     ruleGoal: "১০টির মধ্যে ৭টি চাল ঠিক হলে লেভেল পাস।"
                 },
                 chess: {
@@ -572,7 +577,7 @@
                     ruleGoal: "১০টির মধ্যে ৭টি শট ঠিক হলে পাস।"
                 },
                 runner: {
-                    title: "রানার",
+                    title: "রেস",
                     tag: "দৌড়",
                     card: "বাধা এড়িয়ে ফাঁকা লেন বেছে নিন।",
                     description: "বাধা দেখে নিরাপদ লেন বেছে নিন।",
@@ -630,6 +635,9 @@
             },
             prompt: {
                 ludo: "ছক্কায় {dice} উঠেছে। কোন ঘুঁটি {goal} নম্বর তারায় পৌঁছাবে?",
+                ludoDice: "ছক্কা: {dice}. কোন ঘুঁটি নড়াবে বেছে নিন।",
+                pawnMove: "ঘুঁটি {number} · অবস্থান {position}",
+                ludoRollDice: "ছক্কা ঘোরান",
                 ludoTrack: "শুরু · চাল {dice} · ★ {goal}",
                 pawn: "ঘুঁটি {number} · ঘর {square}",
                 chess: "টার্গেট ধরুন: {piece}",
